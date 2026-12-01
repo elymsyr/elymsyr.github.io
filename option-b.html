@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dungeon Master Tool — Free, offline-first DM app for Android, iOS, Windows, Linux &amp; macOS</title>
+    <meta name="description"
+        content="Dungeon Master Tool is a free, offline-first app for building worlds, running combats and sessions, and playing together — on Android, iOS, Windows, Linux and macOS. No account needed to start.">
+    <meta name="theme-color" content="#16110b">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="https://elymsyr.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dungeon Master Tool">
+    <meta property="og:title" content="Dungeon Master Tool — run the table, not the paperwork">
+    <meta property="og:description"
+        content="A free, offline-first app for building worlds, running sessions and playing together on five platforms.">
+    <meta property="og:url" content="https://elymsyr.github.io/">
+    <meta property="og:image" content="https://elymsyr.github.io/media/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+    <!-- Fonts: self-hosted (fonts/), the two the first screen needs are fetched first -->
+    <link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" type="image/png" href="media/icon.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css?v=4.0">
+    <link rel="stylesheet" href="scene.css?v=4.0">
+    <link rel="preload" as="image" href="media/video/table-proj.webp" fetchpriority="high">
+    <script src="site.js?v=4.0" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<!-- Lucide icons, ISC licence, lucide.dev -->
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /> <path d="M20.054 15.987H3.946" /></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol>
+<symbol id="i-swords" viewBox="0 0 24 24"><path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /></symbol>
+<symbol id="i-dices" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2" /> <path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" /> <path d="M6 18h.01" /> <path d="M10 14h.01" /> <path d="M15 6h.01" /> <path d="M18 9h.01" /></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /></symbol>
+<symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol>
+<symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="19" x2="19" y1="8" y2="14" /> <line x1="22" x2="16" y1="11" y2="11" /></symbol>
+<symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+<symbol id="i-castle" viewBox="0 0 24 24"><path d="M10 5V3" /> <path d="M14 5V3" /> <path d="M15 21v-3a3 3 0 0 0-6 0v3" /> <path d="M18 3v8" /> <path d="M18 5H6" /> <path d="M22 11H2" /> <path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9" /> <path d="M6 3v8" /></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><path d="m17 2-5 5-5-5" /> <rect width="20" height="15" x="2" y="7" rx="2" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-projector" viewBox="0 0 24 24"><path d="M5 7 3 5" /> <path d="M9 6V3" /> <path d="m13 7 2-2" /> <circle cx="9" cy="13" r="3" /> <path d="M11.83 12H20a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2.17" /> <path d="M16 16h2" /></symbol>
+<symbol id="i-file-archive" viewBox="0 0 24 24"><path d="M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 12v-1" /> <path d="M8 18v-2" /> <path d="M8 7V6" /> <circle cx="8" cy="20" r="2" /></symbol>
+<symbol id="i-shield-off" viewBox="0 0 24 24"><path d="m2 2 20 20" /> <path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71" /> <path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264" /></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol>
+<symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol>
+<symbol id="i-monitor-smartphone" viewBox="0 0 24 24"><path d="M10 14v4" /> <path d="M18 5a2 2 0 00-2-2H4a2 2 0 00-2 2v7a2 2 0 002 2h7" /> <path d="M7 18h4" /> <rect x="15" y="9" width="7" height="12" rx="2" /></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></symbol>
+<symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></symbol>
+<symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+</svg>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="candle-glow" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Main">
+        <div class="container nav-container">
+            <a href="#top" class="logo">
+                <img src="media/icon.png" alt="" class="logo-img" width="35" height="32">
+                <span>Dungeon Master Tool</span>
+            </a>
+            <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+                <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <div class="dropdown">
+                    <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="exploreMenu">
+                        Explore <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="dropdown-menu" id="exploreMenu">
+                        <a href="#features">Features</a>
+                        <a href="#screens">Second Screen</a>
+                        <a href="#sync">.dmtz files</a>
+                        <a href="#showcase">Screenshots</a>
+                    </div>
+                </div>
+                <a href="#feedback">Contact</a>
+                <a href="https://github.com/elymsyr/dungeon-master-tool" target="_blank" rel="noopener"
+                    class="github-link">
+                    <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub
+                </a>
+                <a href="#download" class="nav-cta">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero: the table at night, the players' screen on the wall -->
+    <header class="hero hero--cinema" id="top">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge" id="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span id="hero-badge-text">free, no account needed</span>
+                </div>
+                <h1>Run the table,<br>not the <span class="gold-text">paperwork.</span></h1>
+                <p class="hero-subtitle">
+                    Dungeon Master Tool is a free, offline-first app for building worlds, running combats and sessions,
+                    and playing together across five platforms. Everything runs on your device — online is an option,
+                    not a gate.
+                </p>
+                <div class="hero-actions">
+                    <a href="#download" class="btn btn-primary">
+                        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download free
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg> What's inside
+                    </a>
+                </div>
+                <div class="hero-platforms">
+                    <span class="platform-label">Runs on</span>
+                    <ul class="platform-icons">
+                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg> Android</li>
+                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg> iOS</li>
+                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg> Windows</li>
+                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> Linux</li>
+                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-laptop"></use></svg> macOS</li>
+                    </ul>
+                </div>
+            </div>
+            <figure class="scene scene--cinema" data-video-group data-hero data-dark="0-2.5 11-14.77">
+                <div class="scene-stage">
+                    <div class="sc-wall" aria-hidden="true"></div>
+                    <div class="sc-table" aria-hidden="true"></div>
+                    <div class="sc-note-card" aria-hidden="true">
+                        <b>Session 14</b>
+                        <span>The Drowned Keep</span>
+                    </div>
+                    <div class="sc-projection" aria-hidden="true">
+                        <video data-role="follow" data-src="media/video/table-proj.mp4"
+                            poster="media/video/table-proj.webp" muted playsinline loop preload="none" width="960"
+                            height="540"></video>
+                    </div>
+                    <div class="sc-beam" aria-hidden="true"></div>
+                    <div class="sc-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="sc-device sc-laptop" aria-hidden="true">
+                        <div class="sc-screen">
+                            <video data-role="master" data-src="media/video/table-dm.mp4"
+                                poster="media/video/table-dm.webp" muted playsinline loop preload="none" width="1280"
+                                height="720"></video>
+                        </div>
+                        <div class="sc-laptop-base"></div>
+                    </div>
+                    <div class="sc-device sc-projector" aria-hidden="true"><i></i></div>
+                    <div class="sc-lens" aria-hidden="true"></div>
+                    <svg class="sc-die die-1" viewBox="0 0 100 100" aria-hidden="true">
+                        <g stroke="#7a4e19" stroke-width="1.3" stroke-linejoin="round">
+                            <polygon points="50,3 50,22 8,27" fill="#f0c56c" />
+                            <polygon points="50,3 92,27 50,22" fill="#e1b058" />
+                            <polygon points="8,27 50,22 21,70" fill="#e8b860" />
+                            <polygon points="92,27 79,70 50,22" fill="#cf9b47" />
+                            <polygon points="8,27 21,70 8,73" fill="#d9a54e" />
+                            <polygon points="92,27 92,73 79,70" fill="#b78434" />
+                            <polygon points="8,73 21,70 50,97" fill="#b9873a" />
+                            <polygon points="92,73 50,97 79,70" fill="#9d6c28" />
+                            <polygon points="21,70 79,70 50,97" fill="#c79142" />
+                            <polygon points="50,22 79,70 21,70" fill="#f5d082" />
+                        </g>
+                        <text x="50" y="60" text-anchor="middle" font-family="Marcellus, serif" font-size="19"
+                            fill="#5e3a10">20</text>
+                    </svg>
+                    <svg class="sc-die die-2" viewBox="0 0 100 100" aria-hidden="true">
+                        <g stroke="#7a4e19" stroke-width="1.3" stroke-linejoin="round">
+                            <polygon points="50,3 50,22 8,27" fill="#f0c56c" />
+                            <polygon points="50,3 92,27 50,22" fill="#e1b058" />
+                            <polygon points="8,27 50,22 21,70" fill="#e8b860" />
+                            <polygon points="92,27 79,70 50,22" fill="#cf9b47" />
+                            <polygon points="8,27 21,70 8,73" fill="#d9a54e" />
+                            <polygon points="92,27 92,73 79,70" fill="#b78434" />
+                            <polygon points="8,73 21,70 50,97" fill="#b9873a" />
+                            <polygon points="92,73 50,97 79,70" fill="#9d6c28" />
+                            <polygon points="21,70 79,70 50,97" fill="#c79142" />
+                            <polygon points="50,22 79,70 21,70" fill="#f5d082" />
+                        </g>
+                        <text x="50" y="60" text-anchor="middle" font-family="Marcellus, serif" font-size="19"
+                            fill="#5e3a10">6</text>
+                    </svg>
+                    <p class="sc-label label-dm" aria-hidden="true">your screen
+                        <svg viewBox="0 0 50 40"><path d="M3 9c15-5 31 1 40 21" /><path d="M35 27l8 4 2-9" /></svg>
+                    </p>
+                    <p class="sc-label label-wall" aria-hidden="true">their screen
+                        <svg viewBox="0 0 50 40"><path d="M3 9c15-5 31 1 40 21" /><path d="M35 27l8 4 2-9" /></svg>
+                    </p>
+                    <button class="sc-toggle" type="button" aria-label="Pause video">
+                        <svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+                        <svg class="icon i-play" aria-hidden="true"><use href="#i-play"></use></svg>
+                    </button>
+                    <button class="sc-play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Play the demo</button>
+                </div>
+                <p class="sr-only">A recording from the app: the DM's laptop and the players' screen, projected on the
+                    wall, change together.</p>
+                <figcaption class="chapters is-compact">
+                    <p class="chapter-now"><strong class="chapter-title">A screen for your players</strong>
+                        <span class="chapter-line">Open a player window on a second monitor or TV.</span></p>
+                    <ol class="chapter-list">
+                        <li><button type="button" data-t="0.0" data-title="A screen for your players" data-line="Open a player window on a second monitor or TV."><span class="chapter-num">01</span><span class="chapter-name">Player window</span><span class="chapter-bar"><i></i></span></button></li>
+                        <li><button type="button" data-t="5.33" data-title="Show, don&#x27;t tell" data-line="Project any image in one click."><span class="chapter-num">02</span><span class="chapter-name">Show an image</span><span class="chapter-bar"><i></i></span></button></li>
+                        <li><button type="button" data-t="10.13" data-title="Blackout &amp; battle maps" data-line="Hide the screen, then drop them into the fight."><span class="chapter-num">03</span><span class="chapter-name">Blackout</span><span class="chapter-bar"><i></i></span></button></li>
+                        <li><button type="button" data-t="17.93" data-title="Live tokens" data-line="Move a token and the players see it instantly."><span class="chapter-num">04</span><span class="chapter-name">Live tokens</span><span class="chapter-bar"><i></i></span></button></li>
+                        <li><button type="button" data-t="22.53" data-title="Fog of war" data-line="Reveal the map as they explore."><span class="chapter-num">05</span><span class="chapter-name">Fog of war</span><span class="chapter-bar"><i></i></span></button></li>
+                        <li><button type="button" data-t="27.73" data-title="Combat at a glance" data-line="Damage, healing and HP right on the map."><span class="chapter-num">06</span><span class="chapter-name">Combat</span><span class="chapter-bar"><i></i></span></button></li>
+                        <li><button type="button" data-t="33.33" data-title="Initiative tracker" data-line="Next turn, with every roll logged."><span class="chapter-num">07</span><span class="chapter-name">Initiative</span><span class="chapter-bar"><i></i></span></button></li>
+                    </ol>
+                </figcaption>
+            </figure>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Support Bar -->
+        <section class="support-bar" aria-label="Support development">
+            <div class="container support-content">
+                <span class="support-label"><svg class="icon" aria-hidden="true"><use href="#i-coffee"></use></svg>
+                    Support development</span>
+                <div class="support-links">
+                    <a href="https://www.patreon.com/elymsyr" target="_blank" rel="noopener"
+                        class="support-btn patreon">
+                        <svg class="icon" aria-hidden="true"><use href="#i-coffee"></use></svg> Patreon
+                    </a>
+                    <a href="https://thanks.dev/u/gh/elymsyr" target="_blank" rel="noopener" class="support-btn">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> thanks.dev
+                    </a>
+                    <a href="https://groupfinder.eu/library/dungeon-master-tool" target="_blank" rel="noopener"
+                        class="support-btn gf">
+                        <img src="media/gf-bar-rw.png" alt="GroupFinder Library" width="117" height="32">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <section class="stats-bar" aria-label="At a glance">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-num">5</span>
+                        <span class="stat-label">Platforms</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">4</span>
+                        <span class="stat-label">Languages</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num"><img src="media/gp-small.webp" alt="Free" class="stat-gp" width="55"
+                                height="40">0</span>
+                        <span class="stat-label">Forever — no tiers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">100%</span>
+                        <span class="stat-label">Works offline</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="features">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <p class="section-kicker"><span class="kicker-num">01</span> The tools</p>
+                    <h2>Everything the table needs</h2>
+                    <p class="section-lead">Worldbuilding, dungeon mastering and player tools in one free app — fully
+                        offline, no account to start.</p>
+                </div>
+
+                <div class="feature-group reveal">
+                    <div class="group-title"><span class="group-label">New in v20</span></div>
+                    <div class="ledger-grid">
+                        <article class="ledger-card spotlight">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"></use></svg></div>
+                            <div class="spotlight-tags">
+                                <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> Your own game system</span>
+                                <span class="tag tag-beta">Beta</span>
+                            </div>
+                            <h3>Your Own Rules</h3>
+                            <p>Not playing 5e? Build your own game system in Templates and run a world on it: your
+                                categories and fields, tables and level tables, and a character sheet with grants, rests
+                                and a step-by-step creation guide. Start from the ready-made SRD 5.2.1 free template, or
+                                from an empty one.</p>
+                            <p class="spotlight-note">Free templates stay on your device for now — no multiplayer or
+                                marketplace yet.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="feature-group reveal">
+                    <div class="group-title"><span class="group-label">Worldbuilding</span></div>
+                    <div class="ledger-grid">
+                        <article class="ledger-card featured">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-hourglass"></use></svg></div>
+                            <h3>World Map &amp; Era Timeline</h3>
+                            <p>Split your world's history into eras on a timeline bar and move between them. Each era
+                                keeps its own map, pins, nested location maps and day-by-day timeline pins linked to
+                                cards and sessions: the same city before the war and after it. Grid, scale, drawing and
+                                fog of war included.</p>
+                        </article>
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-library"></use></svg></div>
+                            <h3>Codex</h3>
+                            <p>Cards for NPCs, monsters, spells, items and locations, where every reference is a link.
+                                Pin cards, preview with a long press, search by name, tag or text.</p>
+                        </article>
+                        <article class="ledger-card featured">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg></div>
+                            <h3>Templates &amp; Packages</h3>
+                            <p>Every world is built on a template (D&amp;D 5e is built in, or build your own) and pulls
+                                content from packages: bundles of cards you install into any world, link to other
+                                packages or share on the marketplace.</p>
+                        </article>
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg></div>
+                            <h3>Mind Map</h3>
+                            <p>An infinite canvas for the ideas you haven't organised yet: factions, pantheons, plot
+                                hooks. Linked nodes, workspaces, freehand drawing, undo/redo.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="feature-group reveal">
+                    <div class="group-title"><span class="group-label">Dungeon Mastering</span></div>
+                    <div class="ledger-grid bento">
+                        <article class="ledger-card media-card">
+                            <div class="media-frame" data-video-group>
+                                <video data-src="media/video/dice.mp4" data-poster="media/video/dice.webp" muted
+                                    playsinline loop preload="none" width="1280" height="720" aria-hidden="true"></video>
+                                <p class="sr-only">Video: two d20s roll across the battle map and the total, 26,
+                                    appears on top.</p>
+                                <button class="sc-toggle" type="button" aria-label="Pause video">
+                                    <svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+                                    <svg class="icon i-play" aria-hidden="true"><use href="#i-play"></use></svg>
+                                </button>
+                                <button class="sc-play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Roll the dice</button>
+                            </div>
+                            <div class="media-copy">
+                                <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-dices"></use></svg></div>
+                                <h3>3D Dice</h3>
+                                <p>Dice roll across the screen in named styles. Skills and saving throws roll straight
+                                    from the character sheet, and every roll lands in the session log.</p>
+                            </div>
+                        </article>
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-swords"></use></svg></div>
+                            <h3>Battle Map &amp; Combat</h3>
+                            <p>The session screen is the map. Initiative, HP, conditions and turn order sit on top of
+                                layers, fog, AoE templates, 5e diagonals, sized tokens and a DM-only layer.</p>
+                        </article>
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg></div>
+                            <h3>Soundpad &amp; PDFs</h3>
+                            <p>Layered ambience with gapless loops, fades and ready-made soundpacks. PDFs live inside
+                                the world, open in tabs and can be shared with players.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="feature-group reveal">
+                    <div class="group-title"><span class="group-label">Players</span></div>
+                    <div class="ledger-grid">
+                        <article class="ledger-card featured">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-scroll-text"></use></svg></div>
+                            <h3>Full 5e Rules</h3>
+                            <p>Species, class, subclass, background and feats fold into one sheet: senses, resistances,
+                                proficiencies, traits and always-prepared spells, each showing where it came from.
+                                Multiclass prerequisites and spell slots, class resources like Rage and sorcery points,
+                                weapon mastery, short and long rests.</p>
+                        </article>
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-user-plus"></use></svg></div>
+                            <h3>Character Builder</h3>
+                            <p>Species, class, subclass, background, ability scores, skills, starting gear and feats
+                                from the SRD and any installed pack.</p>
+                        </article>
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-trending-up"></use></svg></div>
+                            <h3>Level-Up</h3>
+                            <p>Automatic HP, proficiency and hit dice; ASIs, feats, subclass and spell picks wait as
+                                pending choices.</p>
+                        </article>
+                        <article class="ledger-card wide">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"></use></svg></div>
+                            <h3>Online Play</h3>
+                            <p>Join with an invite code, claim a character, move your own token on your turn and send
+                                rolls to the DM's log. Shared cards update when the DM edits them.</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="feature-group reveal">
+                    <div class="group-title"><span class="group-label">Content</span></div>
+                    <div class="ledger-grid">
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg></div>
+                            <h3>SRD 5.2.1</h3>
+                            <p>Built in and offline, with card art for 1,247 SRD cards. The SRD text can also be shown
+                                in Turkish.</p>
+                        </article>
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg></div>
+                            <h3>19 One-Tap Packs</h3>
+                            <p>Tome of Beasts 1–3, Creature Codex, Black Flag SRD, Deep Magic, Tal'Dorei and more, one
+                                tap away and no account needed.</p>
+                        </article>
+                        <article class="ledger-card">
+                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-castle"></use></svg></div>
+                            <h3>Ready-Made Worlds</h3>
+                            <p><em>99 Devils of Uzrah's Palace</em>, <em>Army of the Damned</em>, <em>The Cold
+                                    Bounty</em> and our own Turkish campaign <em>Aegis Act 1</em>.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Second Screen -->
+        <section id="screens" class="screens">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-kicker"><span class="kicker-num">★</span> Second Screen</p>
+                    <h2>One world, every screen at the table</h2>
+                    <p class="section-lead">Push battle maps, images, entity cards and PDFs to a pop-out window, an
+                        external display, or every connected player's app. You decide exactly what the table sees — and
+                        when. Fog of war and hidden tokens stay hidden.</p>
+                </div>
+
+                <div class="ways-grid reveal">
+                    <div class="way-item">
+                        <span class="way-icon"><svg class="icon" aria-hidden="true"><use href="#i-external-link"></use></svg></span>
+                        <h3>Pop-out window</h3>
+                        <p>Send the view to a second window on the DM's desktop — its own monitor, free to pan and zoom
+                            without touching your work.</p>
+                    </div>
+                    <div class="way-item">
+                        <span class="way-icon"><svg class="icon" aria-hidden="true"><use href="#i-tv"></use></svg></span>
+                        <h3>External display</h3>
+                        <p>Cast the projection to a TV or monitor in the room, so the table gets a screen of its own.
+                        </p>
+                    </div>
+                    <div class="way-item">
+                        <span class="way-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+                        <h3>Player apps</h3>
+                        <p>Push the same projection to every connected player's app — at the table or across the world.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Moving content between devices -->
+        <section id="sync" class="sync-band">
+            <div class="container">
+                <div class="sync-panel reveal">
+                    <div class="sync-copy">
+                        <p class="section-kicker"><span class="kicker-num">★</span> Your devices, your choice</p>
+                        <h2>Your world moves with you.<br>Your table stays yours.</h2>
+                        <p class="section-lead">
+                            Export a world, package or character to a single <code>.dmtz</code> file and import it on
+                            any device, with no account and no network. Or put it online and it stays the same
+                            everywhere you sign in.
+                        </p>
+                    </div>
+                    <div class="sync-notes">
+                        <div class="sync-note">
+                            <span class="sync-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-file-archive"></use></svg></span>
+                            <div>
+                                <h3>One file, the whole campaign</h3>
+                                <p>A world with its maps, cards and media goes into one <code>.dmtz</code> file and
+                                    merges on import.</p>
+                            </div>
+                        </div>
+                        <div class="sync-note">
+                            <span class="sync-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-off"></use></svg></span>
+                            <div>
+                                <h3>No account, no network</h3>
+                                <p>Move it by USB, cloud drive or chat. Nothing passes through our servers.</p>
+                            </div>
+                        </div>
+                        <div class="sync-note">
+                            <span class="sync-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></span>
+                            <div>
+                                <h3>Or put it online</h3>
+                                <p>An online world, package or character stays in step on every device you sign in on.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pillars -->
+        <section class="pillars" aria-labelledby="pillars-title">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-kicker"><span class="kicker-num">02</span> The quiet stuff</p>
+                    <h2 id="pillars-title">The details that matter in year two</h2>
+                    <p class="section-lead">No flashy features — just the decisions that decide whether you keep using
+                        a tool.</p>
+                </div>
+                <div class="pillars-grid reveal">
+                    <div class="pillar-item">
+                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"></use></svg></span>
+                        <div>
+                            <h3>Offline-first</h3>
+                            <p>Run the whole app without an account. Online is an option, not a gate.</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-share-2"></use></svg></span>
+                        <div>
+                            <h3>Share a world</h3>
+                            <p>Publish a world and players join with a revocable invite code.</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg></span>
+                        <div>
+                            <h3>Marketplace &amp; social</h3>
+                            <p>Publish worlds, packs and characters as versioned snapshots; profiles, feeds and group
+                                chat.</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor-smartphone"></use></svg></span>
+                        <div>
+                            <h3>Cross-play</h3>
+                            <p>One world, five platforms at the same table — Android, iOS, Windows, Linux, macOS.</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-languages"></use></svg></span>
+                        <div>
+                            <h3>4 languages</h3>
+                            <p>Interface and help in EN, TR, DE and FR; SRD text also in Turkish.</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg></span>
+                        <div>
+                            <h3>Free, always</h3>
+                            <p>No premium tier, no subscriptions. The SRD 5.2.1 is built in; CC-licensed packs are one
+                                tap away.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="showcase" class="showcase">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-kicker"><span class="kicker-num">03</span> Screenshots</p>
+                    <h2>Straight from the app</h2>
+                    <p class="section-lead">No mockups — real screens from the running build.</p>
+                </div>
+                <ul class="gallery-grid">
+                    <li class="wide">
+                        <button class="gallery-item" type="button" data-full="media/worlds.webp" aria-label="Enlarge screenshot: Worlds">
+                            <img src="media/worlds-960.webp" srcset="media/worlds-960.webp 960w, media/worlds.webp 1920w"
+                                sizes="(max-width: 968px) 92vw, 1060px" width="1920" height="1006" alt="The Worlds screen: campaign worlds with their cover art" loading="lazy" decoding="async">
+                            <span class="caption">Worlds</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-item" type="button" data-full="media/session.webp" aria-label="Enlarge screenshot: Session &amp; combat">
+                            <img src="media/session-960.webp" srcset="media/session-960.webp 960w, media/session.webp 1920w"
+                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="A session: battle map, combat tracker and 3D dice" loading="lazy" decoding="async">
+                            <span class="caption">Session &amp; combat</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-item" type="button" data-full="media/map.webp" aria-label="Enlarge screenshot: World map">
+                            <img src="media/map-960.webp" srcset="media/map-960.webp 960w, media/map.webp 1920w"
+                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="A world map with pins and a location card" loading="lazy" decoding="async">
+                            <span class="caption">World map</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-item" type="button" data-full="media/character.webp" aria-label="Enlarge screenshot: Character sheet">
+                            <img src="media/character-960.webp" srcset="media/character-960.webp 960w, media/character.webp 1920w"
+                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="A character sheet with its resolved grants" loading="lazy" decoding="async">
+                            <span class="caption">Character sheet</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-item" type="button" data-full="media/characters.webp" aria-label="Enlarge screenshot: Characters">
+                            <img src="media/characters-960.webp" srcset="media/characters-960.webp 960w, media/characters.webp 1920w"
+                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="The Characters list" loading="lazy" decoding="async">
+                            <span class="caption">Characters</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-item" type="button" data-full="media/packages.webp" aria-label="Enlarge screenshot: Packages">
+                            <img src="media/packages-960.webp" srcset="media/packages-960.webp 960w, media/packages.webp 1920w"
+                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="Installed packages and their cards" loading="lazy" decoding="async">
+                            <span class="caption">Packages</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="gallery-item" type="button" data-full="media/marketplace.webp" aria-label="Enlarge screenshot: Marketplace">
+                            <img src="media/marketplace-960.webp" srcset="media/marketplace-960.webp 960w, media/marketplace.webp 1920w"
+                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="The marketplace with published content" loading="lazy" decoding="async">
+                            <span class="caption">Marketplace</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Download -->
+        <section id="download" class="download">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-kicker"><span class="kicker-num">04</span> Get started</p>
+                    <h2>Download the build</h2>
+                    <p class="section-lead">Free and open source. Pick your platform.</p>
+                </div>
+
+                <div class="download-card reveal">
+                    <div class="os-tabs-container">
+                        <div class="os-header" role="tablist" aria-label="Platform">
+                            <button class="os-btn" type="button" role="tab" id="tab-android" aria-selected="true"
+                                aria-controls="android-content">
+                                <svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg>
+                                <span>Android</span>
+                            </button>
+                            <button class="os-btn" type="button" role="tab" id="tab-ios" aria-selected="false"
+                                aria-controls="ios-content" tabindex="-1">
+                                <svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg>
+                                <span>iOS</span>
+                            </button>
+                            <button class="os-btn" type="button" role="tab" id="tab-windows" aria-selected="false"
+                                aria-controls="windows-content" tabindex="-1">
+                                <svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg>
+                                <span>Windows</span>
+                            </button>
+                            <button class="os-btn" type="button" role="tab" id="tab-linux" aria-selected="false"
+                                aria-controls="linux-content" tabindex="-1">
+                                <svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg>
+                                <span>Linux</span>
+                            </button>
+                            <button class="os-btn" type="button" role="tab" id="tab-macos" aria-selected="false"
+                                aria-controls="macos-content" tabindex="-1">
+                                <svg class="icon" aria-hidden="true"><use href="#i-laptop"></use></svg>
+                                <span>macOS</span>
+                            </button>
+                        </div>
+
+                        <div class="os-content-wrapper">
+                            <!-- ANDROID -->
+                            <div id="android-content" class="download-content" role="tabpanel"
+                                aria-labelledby="tab-android">
+                                <div class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg></div>
+                                <h3>Android</h3>
+                                <p class="tab-desc">Download the APK and install directly on your device.</p>
+                                <a id="download-android-btn"
+                                    href="https://github.com/elymsyr/dungeon-master-tool/releases/latest"
+                                    class="btn btn-primary large">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download APK
+                                </a>
+                                <span id="version-text" class="version-info">Latest release</span>
+                                <p class="tab-note">You may need to enable "Install from unknown sources" in device
+                                    settings.</p>
+                            </div>
+
+                            <!-- IOS -->
+                            <div id="ios-content" class="download-content" role="tabpanel" aria-labelledby="tab-ios"
+                                hidden>
+                                <div class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg></div>
+                                <h3>iOS</h3>
+                                <div class="security-note">
+                                    <h4><svg class="icon" aria-hidden="true"><use href="#i-shield-alert"></use></svg> Sideload required</h4>
+                                    <p>iOS builds are currently unsigned. You'll need Xcode, AltStore, or a similar
+                                        signing tool to install the app.</p>
+                                </div>
+                                <ol class="steps-list">
+                                    <li class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <p>Download the latest <strong>DungeonMasterTool-iOS.ipa</strong> release.
+                                            </p>
+                                        </div>
+                                    </li>
+                                    <li class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <p>Sideload it with Xcode, AltStore, or another iOS signing service.</p>
+                                        </div>
+                                    </li>
+                                </ol>
+                                <div class="download-cta">
+                                    <a id="download-ios-btn"
+                                        href="https://github.com/elymsyr/dungeon-master-tool/releases/latest"
+                                        class="btn btn-primary large">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download iOS .ipa
+                                    </a>
+                                    <p class="tab-desc">App Store distribution is not available yet.</p>
+                                </div>
+                            </div>
+
+                            <!-- WINDOWS -->
+                            <div id="windows-content" class="download-content" role="tabpanel"
+                                aria-labelledby="tab-windows" hidden>
+                                <div class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg></div>
+                                <h3>Windows</h3>
+                                <p class="tab-desc">Download, extract, and run. No installation required.</p>
+                                <a id="download-win-btn"
+                                    href="https://github.com/elymsyr/dungeon-master-tool/releases/latest"
+                                    class="btn btn-primary large">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download Windows .zip
+                                </a>
+                                <p class="tab-note">Extract the folder and run <code>dungeon_master_tool.exe</code></p>
+                            </div>
+
+                            <!-- LINUX -->
+                            <div id="linux-content" class="download-content" role="tabpanel"
+                                aria-labelledby="tab-linux" hidden>
+                                <div class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></div>
+                                <h3>Linux</h3>
+                                <p class="tab-desc">Download and run from terminal.</p>
+                                <a id="download-linux-btn"
+                                    href="https://github.com/elymsyr/dungeon-master-tool/releases/latest"
+                                    class="btn btn-primary large">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download Linux .zip
+                                </a>
+                                <div class="code-block">
+                                    <pre>unzip DungeonMasterTool-Linux.zip
+cd bundle
+./dungeon_master_tool</pre>
+                                    <button class="copy-btn" type="button" aria-label="Copy command"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                                </div>
+                            </div>
+
+                            <!-- MACOS -->
+                            <div id="macos-content" class="download-content" role="tabpanel"
+                                aria-labelledby="tab-macos" hidden>
+                                <div class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"></use></svg></div>
+                                <h3>macOS</h3>
+                                <div class="security-note">
+                                    <h4><svg class="icon" aria-hidden="true"><use href="#i-shield-alert"></use></svg> Security note</h4>
+                                    <p>This app is not signed with an Apple Developer account. You'll need to remove the
+                                        quarantine flag after installing.</p>
+                                </div>
+                                <ol class="steps-list">
+                                    <li class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <p>Extract the downloaded .zip file.</p>
+                                        </div>
+                                    </li>
+                                    <li class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <p>Drag <strong>dungeon_master_tool.app</strong> to your Applications
+                                                folder.</p>
+                                        </div>
+                                    </li>
+                                    <li class="step-item">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <p>Remove the quarantine flag:</p>
+                                            <div class="code-block">
+                                                <pre>sudo xattr -rd com.apple.quarantine /Applications/dungeon_master_tool.app</pre>
+                                                <button class="copy-btn" type="button" aria-label="Copy command"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="step-item">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <p>Launch from Applications or Launchpad.</p>
+                                        </div>
+                                    </li>
+                                </ol>
+                                <div class="download-cta">
+                                    <a id="download-mac-btn"
+                                        href="https://github.com/elymsyr/dungeon-master-tool/releases/latest"
+                                        class="btn btn-primary large">
+                                        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download macOS .zip
+                                    </a>
+                                    <p class="tab-desc">For Apple Silicon &amp; Intel Macs.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback -->
+        <section id="feedback" class="feedback">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-kicker"><span class="kicker-num">05</span> Get in touch</p>
+                    <h2>Found a bug? Have an idea?</h2>
+                    <p class="section-lead">I read every piece of feedback — bug report or feature request, reach out.
+                    </p>
+                </div>
+                <div class="feedback-grid reveal">
+                    <a href="https://github.com/elymsyr/dungeon-master-tool/issues" target="_blank" rel="noopener"
+                        class="feedback-card">
+                        <span class="feedback-icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-bug"></use></svg></span>
+                        <h3>Report a bug</h3>
+                        <p>GitHub Issues</p>
+                    </a>
+                    <a href="https://www.instagram.com/erenorhun" target="_blank" rel="noopener" class="feedback-card">
+                        <span class="feedback-icon-badge feedback-icon-badge-instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></span>
+                        <h3>Instagram</h3>
+                        <p>@erenorhun</p>
+                    </a>
+                    <a href="https://www.linkedin.com/in/orhuneren" target="_blank" rel="noopener"
+                        class="feedback-card">
+                        <span class="feedback-icon-badge feedback-icon-badge-linkedin"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></span>
+                        <h3>LinkedIn</h3>
+                        <p>Orhun Eren Yalcinkaya</p>
+                    </a>
+                    <a href="mailto:orhun868@gmail.com" class="feedback-card">
+                        <span class="feedback-icon-badge"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+                        <h3>Email</h3>
+                        <p>orhun868@gmail.com</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+        <button class="lightbox-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+        <img class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-left">
+                <a href="#top" class="footer-brand">
+                    <img src="media/icon.png" alt="" class="footer-logo-img" width="30" height="27">
+                    <span>Dungeon Master Tool</span>
+                </a>
+                <p class="footer-desc">A free, offline-first app for running tabletop RPG sessions. Built with Flutter,
+                    built around your table.</p>
+                <div class="footer-langs">
+                    <span title="English">EN</span>
+                    <span title="Türkçe">TR</span>
+                    <span title="Deutsch">DE</span>
+                    <span title="Français">FR</span>
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-link-group">
+                    <h4>Project</h4>
+                    <a href="https://github.com/elymsyr/dungeon-master-tool" target="_blank" rel="noopener">GitHub
+                        repository</a>
+                    <a href="https://github.com/elymsyr/dungeon-master-tool/blob/main/LICENSE" target="_blank"
+                        rel="noopener">License (CC BY-NC 4.0)</a>
+                    <a href="https://github.com/elymsyr/dungeon-master-tool/issues" target="_blank" rel="noopener">Report
+                        an issue</a>
+                </div>
+                <div class="footer-link-group">
+                    <h4>Resources</h4>
+                    <a href="https://github.com/elymsyr/dungeon-master-tool/tree/main/flutter_app" target="_blank"
+                        rel="noopener">Developer docs</a>
+                    <a href="https://github.com/elymsyr/dungeon-master-tool/releases" target="_blank"
+                        rel="noopener">Release notes</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 Dungeon Master Tool. Built with Flutter.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

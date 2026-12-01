@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Site seçenekleri — v20</title>
+    <link rel="icon" type="image/png" href="../media/icon.png">
+    <link rel="stylesheet" href="../style.css?v=4.0">
+    <style>
+        /* Preview-only page: removed when an option is chosen. */
+        .opt-page { padding: 64px 0 96px; }
+        .opt-page h1 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0.4rem 0 1rem; }
+        .opt-lead { color: var(--ink-dim); max-width: 760px; line-height: 1.7; }
+        .opt-list { display: grid; gap: 2rem; margin-top: 2.6rem; list-style: none; }
+        .opt { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.6rem; padding: 1.6rem; border: 1px solid var(--line-strong); background: var(--panel); }
+        .opt-shots { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem; align-items: start; }
+        .opt-shots img { width: 100%; height: auto; border: 1px solid var(--line); }
+        .opt-shots .phone { width: 150px; }
+        .opt-shots .stack { display: grid; gap: 0.8rem; }
+        .opt h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+        .opt h2 small { font-family: var(--font-hand); font-size: 1.3rem; color: var(--gold); margin-left: 0.4rem; }
+        .opt p, .opt li { color: var(--ink-dim); font-size: 0.92rem; line-height: 1.65; }
+        .opt ul { margin: 0.6rem 0 1rem 1.1rem; }
+        .opt .btn { margin-top: 0.4rem; }
+        .scores { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1rem; }
+        .scores span { border: 1px solid var(--line-strong); padding: 0.15rem 0.55rem; font-size: 0.75rem; color: var(--gold-soft); }
+        .rec { color: #8fc47a !important; font-weight: 600; }
+        .common { margin-top: 3rem; padding: 1.6rem; border: 1px solid var(--line); background: var(--bg-raise); }
+        .common h2 { font-size: 1.4rem; margin-bottom: 0.8rem; }
+        .common li { color: var(--ink-dim); font-size: 0.92rem; line-height: 1.65; margin-left: 1.1rem; }
+        .common code { font-size: 0.85em; }
+        @media (max-width: 900px) {
+            .opt { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .opt-shots { grid-template-columns: 1fr; }
+            .opt-shots .phone { width: 60%; }
+        }
+    </style>
+</head>
+
+<body class="opt-page">
+    <div class="container">
+        <p class="section-kicker"><span class="kicker-num">v20</span> Stable sürüm için</p>
+        <h1>Üç seçenek, aynı site</h1>
+        <p class="opt-lead">Üçü de mevcut sitenin yapısını, temasını, metinlerini ve tüm görsellerini koruyor; ortak
+            iyileştirmeler aşağıda. Fark, promo kayıtlarının nasıl sahnelendiğinde: DM ekranı ile oyuncu ekranı aynı
+            kayıttan, senkron oynuyor. Sahnedeki bölümlere tıklayınca iki ekran birlikte atlıyor; Blackout'ta
+            projektör ışığı da sönüyor.</p>
+
+        <ol class="opt-list">
+            <li class="opt">
+                <div class="opt-shots">
+                    <div class="stack">
+                        <img src="a-desktop-hero.webp" width="960" height="600" alt="A: masaüstünde hero">
+                        <img src="a-desktop-scene.webp" width="960" height="600" alt="A: Second Screen bölümündeki projektör sahnesi">
+                    </div>
+                    <img class="phone" src="a-phone-scene.webp" width="390" height="844" alt="A: telefonda sahne">
+                </div>
+                <div>
+                    <h2>A · Masa <small>projektör bölümde</small></h2>
+                    <p class="rec">Önerim bu.</p>
+                    <ul>
+                        <li>Hero bugünkü gibi: ekran görüntüsü ve not kâğıdı.</li>
+                        <li>"Second Screen" bölümünde gece masası: laptopta DM ekranı, projektör duvara oyuncu
+                            ekranını yansıtıyor, yanda telefon, mum ve zarlar. Yedi bölüm, ilerleme çubuklu.</li>
+                        <li>Videolar ancak o bölüme yaklaşınca iniyor; ilk açılış en hafif seçenek bu.</li>
+                    </ul>
+                    <div class="scores"><span>Mobil perf 94</span><span>Masaüstü 99</span><span>Erişilebilirlik 100</span><span>İlk yük 239 KB</span></div>
+                    <a class="btn btn-primary" href="../index.html">A'yı aç</a>
+                </div>
+            </li>
+
+            <li class="opt">
+                <div class="opt-shots">
+                    <img src="b-desktop-hero.webp" width="960" height="600" alt="B: masaüstünde sinema hero">
+                    <img class="phone" src="b-phone-scene.webp" width="390" height="844" alt="B: telefonda sahne">
+                </div>
+                <div>
+                    <h2>B · Sinema <small>projektör hero'da</small></h2>
+                    <ul>
+                        <li>Sayfa doğrudan karanlık odada açılıyor: duvarda oyuncu ekranı, önde DM'in laptopu, duvara
+                            iğneli "Session 14" notu.</li>
+                        <li>İlk izlenim en güçlü olan bu. Hero'daki ekran görüntüsü galeride duruyor (zaten oradaydı).</li>
+                        <li>Hero videoları sayfa yüklendikten sonra iniyor; masaüstünde açılışta ~2.6 MB ek video.</li>
+                    </ul>
+                    <div class="scores"><span>Mobil perf 95</span><span>Masaüstü 96</span><span>Erişilebilirlik 100</span><span>İlk yük 259 KB</span></div>
+                    <a class="btn btn-primary" href="../option-b.html">B'yi aç</a>
+                </div>
+            </li>
+
+            <li class="opt">
+                <div class="opt-shots">
+                    <img src="c-desktop-hero.webp" width="960" height="600" alt="C: masaüstünde iki monitörlü masa">
+                    <img class="phone" src="c-phone-scene.webp" width="390" height="844" alt="C: telefonda sahne">
+                </div>
+                <div>
+                    <h2>C · Kurulum <small>iki monitör hero'da</small></h2>
+                    <ul>
+                        <li>Masada DM monitörü, oyunculara dönük ikinci monitör ve telefon: "pop-out window" ve
+                            "external display" anlatımına en yakın olanı.</li>
+                        <li>Daha "ürün" havasında, daha az atmosferik. Hero'daki ekran görüntüsü galeride.</li>
+                        <li>Masaüstünde açılışta ~2.8 MB ek video (telefon klibi dahil).</li>
+                    </ul>
+                    <div class="scores"><span>Mobil perf 90</span><span>Masaüstü 99</span><span>Erişilebilirlik 100</span><span>İlk yük 280 KB</span></div>
+                    <a class="btn btn-primary" href="../option-c.html">C'yi aç</a>
+                </div>
+            </li>
+        </ol>
+
+        <section class="common">
+            <h2>Üçünde de ortak</h2>
+            <ul>
+                <li>v20 içeriği: "Your Own Rules (beta)" kartı eklendi, "Custom templates are coming" kalktı; sürüm
+                    rozeti stable/beta'yı ayırıyor (v20.0.0 stable yayınlanınca yeşil "stable" rozeti kendiliğinden
+                    çıkar).</li>
+                <li>Bozuk ikonlar düzeldi: lucide@latest 1.x sürümünde GitHub, Instagram ve LinkedIn ikonları yok,
+                    canlı sitede boş görünüyorlardı. 517 KB'lık render'ı bloklayan ikon betiği yerine 11 KB'lık satır içi
+                    SVG sprite.</li>
+                <li>Fontlar artık sitede barındırılıyor (Google'a istek yok, GDPR açısından temiz), 3D zar videosu
+                    "Dungeon Mastering" grubunda.</li>
+                <li>Galeri statik HTML, 960 px sürümlerle; görseller aynı. Mobilde yatay taşma, platform sekmelerinin
+                    erişilebilir adı ve başlık sırası düzeldi; sekmeler ok tuşlarıyla, lightbox Esc ile çalışıyor.</li>
+                <li>Hareket azaltma (<code>prefers-reduced-motion</code>) ve veri tasarrufu açıksa video kendiliğinden
+                    oynamaz, "Play" düğmesi çıkar; ekrandan çıkan video durur.</li>
+                <li>Ölçümler: yavaş 4G mobil Lighthouse, gzip'li yerel sunucu. Bugünkü site aynı koşulda mobil 74,
+                    erişilebilirlik 91, 555 KB.</li>
+            </ul>
+        </section>
+    </div>
+</body>
+
+</html>
