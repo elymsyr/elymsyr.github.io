@@ -303,7 +303,6 @@
         var userPaused = false;
         var visible = false;
         var loaded = false;
-        var deferUntilLoad = root.hasAttribute('data-hero');
 
         if (!allowed) root.classList.add('needs-play');
 
@@ -474,23 +473,13 @@
         new IntersectionObserver(function (entries, obs) {
             if (entries[0].isIntersecting) {
                 showPosters();
-                if (allowed) {
-                    if (deferUntilLoad && document.readyState !== 'complete') {
-                        window.addEventListener('load', loadAll, { once: true });
-                    } else {
-                        loadAll();
-                    }
-                }
+                if (allowed) loadAll();
                 obs.disconnect();
             }
         }, { rootMargin: '400px 0px' }).observe(root);
 
         new IntersectionObserver(function (entries) {
             visible = entries[0].isIntersecting;
-            if (visible && deferUntilLoad && document.readyState !== 'complete') {
-                window.addEventListener('load', update, { once: true });
-                return;
-            }
             update();
         }, { threshold: 0.25 }).observe(root);
     }

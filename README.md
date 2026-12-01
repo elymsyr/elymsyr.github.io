@@ -10,13 +10,12 @@ This repository only hosts the site. The app itself (Flutter source, builds, rel
 |---|---|
 | `index.html` | Landing page (single page, HTML + CSS + one script, no build step) |
 | `style.css` | Styles, including the self-hosted `@font-face` rules |
-| `scene.css` | The table scenes: the promo recordings staged on a laptop, a projector and the wall, monitors and a phone |
+| `scene.css` | The table scenes: the promo recordings staged on a laptop, a projector on the wall, and a phone |
 | `site.js` | Menu, version badge and download links, download tabs, gallery lightbox, scene videos |
 | `fonts/` | Marcellus, Lora and Caveat, latin subsets (SIL Open Font License, `OFL-*.txt`) |
 | `media/` | Screenshots (with `-960` copies for small screens), logo and assets |
 | `media/video/` | The promo clips: the DM and player reels (same cuts, played in step), 3D dice, phone; WebP posters |
 | `confirm/`, `reset/` | Email confirmation and password reset pages |
-| `option-b.html`, `option-c.html`, `options/` | Design options under review; removed once one is chosen |
 
 ## Run locally
 
