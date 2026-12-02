@@ -1,6 +1,6 @@
-# elymsyr.github.io
+# dungeon-master-tool.com
 
-The official website for **Dungeon Master Tool** — a portable, offline-first tabletop RPG companion built with Flutter. Live at **[https://elymsyr.github.io](https://elymsyr.github.io)**.
+The official website for **Dungeon Master Tool** — a portable, offline-first tabletop RPG companion built with Flutter. Live at **[https://dungeon-master-tool.com](https://dungeon-master-tool.com)**.
 
 This repository only hosts the site. The app itself (Flutter source, builds, releases) lives in the **[dungeon-master-tool](https://github.com/elymsyr/dungeon-master-tool)** repository.
 

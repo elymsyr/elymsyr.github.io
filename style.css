@@ -2274,3 +2274,37 @@ body.lightbox-open {
     margin: 3.5rem 0 2.5rem;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
+
+.newsletter {
+    max-width: 520px;
+    margin: 2.4rem auto 0;
+    text-align: center;
+}
+
+.newsletter label {
+    display: block;
+    margin-bottom: 0.8rem;
+    color: var(--ink-dim);
+}
+
+.newsletter-row {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.newsletter-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0.9rem;
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--line-strong);
+    background: rgba(22, 17, 11, 0.55);
+}
+
+.newsletter-msg {
+    min-height: 1.2em;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+}

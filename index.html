@@ -32,7 +32,7 @@
     <link rel="preload" as="style" href="scene.css?v=4.0" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="scene.css?v=4.0"></noscript>
 
-    <script src="site.js?v=4.0" defer></script>
+    <script src="site.js?v=4.1" defer></script>
 </head>
 
 <body>
@@ -887,6 +887,15 @@ cd bundle
                         <p>orhun868@gmail.com</p>
                     </a>
                 </div>
+                <form id="newsletter" class="newsletter reveal" novalidate>
+                    <label for="newsletter-email">Get release news by email</label>
+                    <div class="newsletter-row">
+                        <input id="newsletter-email" type="email" name="email" required maxlength="254"
+                            placeholder="you@example.com" autocomplete="email">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                    <p class="newsletter-msg" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
     </main>

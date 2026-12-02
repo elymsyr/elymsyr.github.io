@@ -487,4 +487,25 @@
     document.querySelectorAll('[data-video-group]').forEach(setupGroup);
 
     fetchLatestRelease();
+
+    // Newsletter — Supabase RPC (migration 116). Anon key is public; RLS + RPC guard the table.
+    var nl = document.getElementById('newsletter');
+    if (nl) nl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = nl.querySelector('input'), msg = nl.querySelector('.newsletter-msg'), btn = nl.querySelector('button');
+        if (!input.checkValidity()) { msg.textContent = 'Please enter a valid email.'; return; }
+        btn.disabled = true;
+        msg.textContent = 'Subscribing…';
+        fetch('https://zapecuofyecpgazfyyhs.supabase.co/rest/v1/rpc/subscribe_newsletter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_CDVr4NuxTs9z0ae-rDk-XA_TM126uut' },
+            body: JSON.stringify({ p_email: input.value.trim() })
+        }).then(function (r) {
+            if (!r.ok) throw new Error(r.status);
+            msg.textContent = 'Thanks! You are subscribed.';
+            input.value = '';
+        }).catch(function () {
+            msg.textContent = 'Something went wrong. Please try again later.';
+        }).finally(function () { btn.disabled = false; });
+    });
 })();
