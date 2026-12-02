@@ -7,7 +7,7 @@
   <!-- token_hash query string'de: Referer ile üçüncü tarafa sızmasın. -->
   <meta name="referrer" content="no-referrer" />
   <!-- Bu sayfa canlı bir access token ve düz metin parola görüyor;
-       elymsyr.github.io tüm user-pages projeleriyle paylaşılan bir origin. -->
+       dungeon-master-tool.com tüm user-pages projeleriyle paylaşılan bir origin. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://zapecuofyecpgazfyyhs.supabase.co; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'" />
   <title>Reset Password · Dungeon Master Tool</title>
   <link rel="icon" type="image/png" href="../media/icon.png" />
@@ -128,7 +128,7 @@
     history.replaceState(null, '', window.location.pathname);
 
     // Session yalnızca bu değişkende — localStorage'a hiç yazılmıyor.
-    // elymsyr.github.io tüm user-pages projeleriyle paylaşılan bir origin.
+    // dungeon-master-tool.com tüm user-pages projeleriyle paylaşılan bir origin.
     let accessToken = null;
 
     (async () => {
