@@ -2071,6 +2071,8 @@ body.lightbox-open {
 
     .footer-right {
         gap: 2rem;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
     .footer-bottom-inner {
@@ -2199,4 +2201,76 @@ body.lightbox-open {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
     }
+}
+
+/* ===== DOC PAGES (privacy, account deletion) ===== */
+.doc {
+    padding: 120px 0 4rem;
+}
+
+.doc-inner {
+    max-width: 780px;
+}
+
+.doc-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--gold-soft);
+    margin-bottom: 0.3rem;
+}
+
+.doc-meta {
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+}
+
+.doc-meta a,
+.doc p a,
+.doc li a {
+    color: var(--gold);
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.doc-meta a:hover,
+.doc p a:hover,
+.doc li a:hover {
+    color: var(--gold-soft);
+}
+
+.doc h2 {
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin: 2.2rem 0 0.7rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.doc p,
+.doc li {
+    color: var(--ink-dim);
+}
+
+.doc p {
+    margin-bottom: 0.9rem;
+}
+
+.doc ul,
+.doc ol {
+    padding-left: 1.4rem;
+    margin-bottom: 0.9rem;
+}
+
+.doc li {
+    margin-bottom: 0.4rem;
+}
+
+.doc strong {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.doc-rule {
+    border: 0;
+    height: 1px;
+    margin: 3.5rem 0 2.5rem;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
