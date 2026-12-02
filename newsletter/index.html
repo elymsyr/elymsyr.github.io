@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://zapecuofyecpgazfyyhs.supabase.co; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'" />
+  <title>Newsletter · Dungeon Master Tool</title>
+  <link rel="icon" type="image/png" href="../media/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lora:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../auth.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="candle-glow"></div>
+  <div class="particles">
+    <div class="p" style="left:10%;width:2px;height:2px;background:#d9a96b;animation-duration:8s;animation-delay:0s"></div>
+    <div class="p" style="left:25%;width:1px;height:1px;background:#edc78a;animation-duration:12s;animation-delay:2s"></div>
+    <div class="p" style="left:40%;width:2px;height:2px;background:#d9a96b;animation-duration:10s;animation-delay:4s"></div>
+    <div class="p" style="left:55%;width:1px;height:1px;background:#ecdfc9;animation-duration:9s;animation-delay:1s"></div>
+    <div class="p" style="left:70%;width:2px;height:2px;background:#edc78a;animation-duration:11s;animation-delay:3s"></div>
+    <div class="p" style="left:85%;width:1px;height:1px;background:#d9a96b;animation-duration:7s;animation-delay:5s"></div>
+    <div class="p" style="left:95%;width:2px;height:2px;background:#ecdfc9;animation-duration:13s;animation-delay:0s"></div>
+  </div>
+
+  <div class="card">
+    <div class="icon-wrap">
+      <div class="icon-glow"></div>
+      <div class="icon-ring"></div>
+      <img class="icon-img" src="../media/icon.png" alt="Dungeon Master Tool" />
+      <div id="badge" class="badge badge-key">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16110b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="diamond"></div><div class="divider-line"></div></div>
+
+    <div id="loading">
+      <h1>Subscribing</h1>
+      <p class="subtitle">Adding you to the newsletter…</p>
+      <div class="spinner"></div>
+    </div>
+
+    <div id="success" class="hidden">
+      <h1>You're Subscribed</h1>
+      <p class="subtitle">Release news will go to <strong id="email"></strong>.</p>
+      <p class="hint">Unsubscribe anytime: the link at the bottom of every email, or Hub → Settings in the app</p>
+    </div>
+
+    <div id="error" class="hidden">
+      <h1>Subscription Failed</h1>
+      <p class="subtitle err" id="errmsg">Something went wrong. Please try again later.</p>
+      <p class="hint"><a href="../#newsletter" style="color:#d9a96b">Subscribe on the website</a></p>
+    </div>
+
+    <div class="brand">
+      <span class="brand-text">Dungeon Master Tool</span>
+      <span class="brand-dot"></span>
+    </div>
+  </div>
+
+  <script>
+    // Public values — the anon key is safe to expose (Row Level Security protects data).
+    const SUPABASE_URL = 'https://zapecuofyecpgazfyyhs.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_CDVr4NuxTs9z0ae-rDk-XA_TM126uut';
+
+    const $ = (id) => document.getElementById(id);
+    const PANELS = ['loading', 'success', 'error'];
+    const BADGES = {
+      loading: ['badge-key', '<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>'],
+      success: ['badge-ok', '<path d="M5 12l5 5L19 7"/>'],
+      error: ['badge-err', '<path d="M18 6L6 18M6 6l12 12"/>'],
+    };
+    const show = (id) => {
+      for (const p of PANELS) $(p).classList.toggle('hidden', p !== id);
+      const [cls, path] = BADGES[id];
+      $('badge').className = 'badge ' + cls;
+      $('badge').innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="#16110b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
+    };
+
+    (async () => {
+      // The app opens /newsletter/#email=… — a fragment never reaches the server.
+      const email = (new URLSearchParams(window.location.hash.slice(1)).get('email') || '').trim();
+      history.replaceState(null, '', window.location.pathname);
+      if (!email) {
+        window.location.replace('../#newsletter');
+        return;
+      }
+      try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/subscribe_newsletter', {
+          method: 'POST',
+          headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_email: email }),
+        });
+        if (!res.ok) throw new Error(res.status);
+        $('email').textContent = email.toLowerCase();
+        show('success');
+      } catch (e) {
+        show('error');
+      }
+    })();
+  </script>
+</body>
+</html>
