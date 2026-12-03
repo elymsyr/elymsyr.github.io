@@ -101,8 +101,45 @@
     // ---------------------------------------------------------
     // GITHUB RELEASE — version badge and download links
     // ---------------------------------------------------------
-    var RELEASE_API = 'https://api.github.com/repos/elymsyr/dungeon-master-tool/releases/latest';
+    var REPO_API = 'https://api.github.com/repos/elymsyr/dungeon-master-tool';
+    var RELEASE_API = REPO_API + '/releases/latest';
     var CACHE_KEY = 'dmt-release-v1';
+    var OS_NAMES = { android: 'Android', ios: 'iOS', macos: 'macOS', windows: 'Windows', linux: 'Linux' };
+
+    function detectPlatform() {
+        var ua = navigator.userAgent || '';
+        if (/android/i.test(ua)) return 'android';
+        if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+        // iPadOS asks for the desktop site and says "Macintosh"; only it has a touch screen
+        if (/mac os x|macintosh/i.test(ua)) return navigator.maxTouchPoints > 1 ? 'ios' : 'macos';
+        if (/windows/i.test(ua)) return 'windows';
+        if (/linux|x11/i.test(ua)) return 'linux';
+        return null;
+    }
+
+    // Live star count for every [data-stars]; left empty (and hidden by CSS) when the API is out of reach
+    function showStars(n) {
+        var text = Number(n).toLocaleString('en-US');
+        document.querySelectorAll('[data-stars]').forEach(function (el) { el.textContent = text; });
+    }
+
+    function fetchStars() {
+        try {
+            var cached = JSON.parse(localStorage.getItem('dmt-repo-v1') || 'null');
+            if (cached && Date.now() - cached.at < 3600 * 1000) return showStars(cached.stars);
+        } catch (e) { /* storage blocked: fetch instead */ }
+        fetch(REPO_API, { headers: { Accept: 'application/vnd.github+json' } })
+            .then(function (r) {
+                if (!r.ok) throw new Error('GitHub API ' + r.status);
+                return r.json();
+            })
+            .then(function (data) {
+                if (typeof data.stargazers_count !== 'number') return;
+                showStars(data.stargazers_count);
+                try { localStorage.setItem('dmt-repo-v1', JSON.stringify({ at: Date.now(), stars: data.stargazers_count })); } catch (e) { }
+            })
+            .catch(function () { /* no number: the star chips stay hidden */ });
+    }
     var ASSETS = {
         'download-android-btn': { file: 'DungeonMasterTool-Android.apk', ext: 'APK' },
         'download-ios-btn': { file: 'DungeonMasterTool-iOS.ipa', ext: 'IPA' },
@@ -212,16 +249,13 @@
         });
     });
 
-    // Open the visitor's own platform first
+    // Open the visitor's own platform first, and name it on the hero button
     (function pickPlatform() {
-        var ua = navigator.userAgent || '';
-        var id = /android/i.test(ua) ? 'tab-android'
-            : /iphone|ipad|ipod/i.test(ua) ? 'tab-ios'
-                : /mac os x|macintosh/i.test(ua) ? 'tab-macos'
-                    : /windows/i.test(ua) ? 'tab-windows'
-                        : /linux|x11/i.test(ua) ? 'tab-linux' : null;
-        var tab = id && document.getElementById(id);
+        var os = detectPlatform();
+        var tab = os && document.getElementById('tab-' + os);
         if (tab) selectTab(tab);
+        var cta = document.querySelector('#hero-cta span');
+        if (cta && os) cta.textContent = 'Download for ' + OS_NAMES[os];
     })();
 
     document.querySelectorAll('.copy-btn').forEach(function (btn) {
@@ -240,6 +274,71 @@
             if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () { });
         });
     });
+
+    // ---------------------------------------------------------
+    // WHAT YOU GET — tabs that move on by themselves while on screen,
+    // pause under the pointer or focus, and stop once the visitor picks one.
+    // The cycle length is the CSS variable --gain-ms (the progress bar uses it too).
+    // ---------------------------------------------------------
+    (function gains() {
+        var root = document.querySelector('.gains');
+        if (!root) return;
+        var strip = root.querySelector('[role="tablist"]');
+        var gtabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+        var current = 0, timer = null, onScreen = false, held = false, stopped = reduceMotion;
+
+        function show(i, focus) {
+            current = i;
+            gtabs.forEach(function (t, k) {
+                var on = k === i;
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+                document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+            });
+            if (focus) gtabs[i].focus();
+            // on phones the strip scrolls sideways: keep the active tab in it
+            if (strip.scrollWidth > strip.clientWidth)
+                strip.scrollTo({ left: gtabs[i].offsetLeft - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
+            schedule();
+        }
+
+        function schedule() {
+            clearTimeout(timer);
+            var running = !stopped && onScreen && !held;
+            root.classList.toggle('is-running', running);
+            if (!running) return;
+            var bar = gtabs[current].querySelector('.gain-bar i');
+            if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+            var ms = parseFloat(getComputedStyle(root).getPropertyValue('--gain-ms')) || 7000;
+            timer = setTimeout(function () { show((current + 1) % gtabs.length); }, ms);
+        }
+
+        gtabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { stopped = true; show(i); });
+            t.addEventListener('keydown', function (e) {
+                var n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % gtabs.length
+                    : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i - 1 + gtabs.length) % gtabs.length
+                        : e.key === 'Home' ? 0 : e.key === 'End' ? gtabs.length - 1 : -1;
+                if (n < 0) return;
+                e.preventDefault();
+                stopped = true;
+                show(n, true);
+            });
+        });
+        ['mouseenter', 'focusin'].forEach(function (ev) {
+            root.addEventListener(ev, function () { held = true; schedule(); });
+        });
+        ['mouseleave', 'focusout'].forEach(function (ev) {
+            root.addEventListener(ev, function () { held = false; schedule(); });
+        });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                onScreen = entries[0].isIntersecting;
+                schedule();
+            }, { threshold: 0.4 }).observe(root);
+        }
+        show(0);
+    })();
 
     // ---------------------------------------------------------
     // GALLERY LIGHTBOX
@@ -399,6 +498,7 @@
             return r.split('-').map(parseFloat);
         });
         var current = -1;
+        var win = root.querySelector('.sc-window');
 
         function chapterAt(t) {
             var i = 0;
@@ -412,6 +512,8 @@
                 var isDark = dark.some(function (d) { return t >= d[0] && t < d[1]; });
                 root.classList.toggle('is-dark', isDark);
             }
+            // the player window's drag runs on the video's clock; before it loads, the window stays on the monitor
+            if (win && master.readyState >= 1) win.style.setProperty('--t', t.toFixed(3));
             if (!chapterBtns.length) return;
             var i = chapterAt(t);
             if (i !== current) {
@@ -487,25 +589,27 @@
     document.querySelectorAll('[data-video-group]').forEach(setupGroup);
 
     fetchLatestRelease();
+    fetchStars();
 
     // Newsletter — Supabase RPC (migration 116). Anon key is public; RLS + RPC guard the table.
-    var nl = document.getElementById('newsletter');
-    if (nl) nl.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var input = nl.querySelector('input'), msg = nl.querySelector('.newsletter-msg'), btn = nl.querySelector('button');
-        if (!input.checkValidity()) { msg.textContent = 'Please enter a valid email.'; return; }
-        btn.disabled = true;
-        msg.textContent = 'Subscribing…';
-        fetch('https://zapecuofyecpgazfyyhs.supabase.co/rest/v1/rpc/subscribe_newsletter', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_CDVr4NuxTs9z0ae-rDk-XA_TM126uut' },
-            body: JSON.stringify({ p_email: input.value.trim() })
-        }).then(function (r) {
-            if (!r.ok) throw new Error(r.status);
-            msg.textContent = 'Thanks! You are subscribed.';
-            input.value = '';
-        }).catch(function () {
-            msg.textContent = 'Something went wrong. Please try again later.';
-        }).finally(function () { btn.disabled = false; });
+    document.querySelectorAll('form.newsletter').forEach(function (nl) {
+        nl.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var input = nl.querySelector('input'), msg = nl.querySelector('.newsletter-msg'), btn = nl.querySelector('button');
+            if (!input.checkValidity()) { msg.textContent = 'Please enter a valid email.'; return; }
+            btn.disabled = true;
+            msg.textContent = 'Subscribing…';
+            fetch('https://zapecuofyecpgazfyyhs.supabase.co/rest/v1/rpc/subscribe_newsletter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_CDVr4NuxTs9z0ae-rDk-XA_TM126uut' },
+                body: JSON.stringify({ p_email: input.value.trim() })
+            }).then(function (r) {
+                if (!r.ok) throw new Error(r.status);
+                msg.textContent = 'Thanks! You are subscribed.';
+                input.value = '';
+            }).catch(function () {
+                msg.textContent = 'Something went wrong. Please try again later.';
+            }).finally(function () { btn.disabled = false; });
+        });
     });
 })();

@@ -6,20 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dungeon Master Tool — Free, offline-first DM app for Android, iOS, Windows, Linux &amp; macOS</title>
     <meta name="description"
-        content="Dungeon Master Tool is a free, offline-first app for building worlds, running combats and sessions, and playing together — on Android, iOS, Windows, Linux and macOS. No account needed to start.">
+        content="Free, offline-first app to build your world, design your own game system or use the SRD 5.2.1, and run sessions with a battle map and a second screen. Android, iOS, Windows, Linux, macOS.">
     <meta name="theme-color" content="#16110b">
 
     <link rel="canonical" href="https://dungeon-master-tool.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dungeon Master Tool">
-    <meta property="og:title" content="Dungeon Master Tool — run the table, not the paperwork">
+    <meta property="og:title" content="Dungeon Master Tool — build the world, write the rules, run the table">
     <meta property="og:description"
-        content="A free, offline-first app for building worlds, running sessions and playing together on five platforms.">
+        content="A free, offline-first app for game masters, worldbuilders and people who design their own game. Android, iOS, Windows, Linux and macOS.">
     <meta property="og:url" content="https://dungeon-master-tool.com/">
     <meta property="og:image" content="https://dungeon-master-tool.com/media/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt"
+        content="The DM's screen with notes and secrets on the left, the players' screen showing only the village art on the right.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:description"
+        content="A free, offline-first app for game masters, worldbuilders and people who design their own game. Android, iOS, Windows, Linux and macOS.">
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
     <!-- Fonts: self-hosted (fonts/), the two the first screen needs are fetched first -->
@@ -29,10 +33,11 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="style.css?v=4.0">
+    <link rel="stylesheet" href="home.css?v=5.0">
     <link rel="preload" as="style" href="scene.css?v=4.0" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="scene.css?v=4.0"></noscript>
 
-    <script src="site.js?v=4.1" defer></script>
+    <script src="site.js?v=5.0" defer></script>
 </head>
 
 <body>
@@ -87,6 +92,11 @@
 <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
 <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol>
 </svg>
     <div class="grain" aria-hidden="true"></div>
     <div class="candle-glow" aria-hidden="true"></div>
@@ -104,21 +114,13 @@
                 <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"></use></svg>
             </button>
             <div class="nav-links" id="navLinks">
-                <div class="dropdown">
-                    <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="exploreMenu">
-                        Explore <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
-                    </button>
-                    <div class="dropdown-menu" id="exploreMenu">
-                        <a href="#features">Features</a>
-                        <a href="#screens">Second Screen</a>
-                        <a href="#sync">.dmtz files</a>
-                        <a href="#showcase">Screenshots</a>
-                    </div>
-                </div>
-                <a href="#feedback">Contact</a>
+                <a href="#gains">Features</a>
+                <a href="#screens">Second screen</a>
+                <a href="#content">Content</a>
                 <a href="https://github.com/elymsyr/dungeon-master-tool" target="_blank" rel="noopener"
                     class="github-link">
                     <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub
+                    <span class="stars"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span data-stars></span></span>
                 </a>
                 <a href="#download" class="nav-cta">
                     <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download
@@ -128,39 +130,41 @@
     </nav>
 
     <!-- Hero -->
+    <p class="store-strip">On its way to Google Play and the App Store. <a href="#subscribe">Get notified</a>
+        <a href="#download">Download it now</a></p>
     <header class="hero" id="top">
+        <div class="hero-bg" aria-hidden="true"></div>
         <div class="container hero-container">
             <div class="hero-content">
                 <div class="badge" id="hero-badge">
                     <span class="badge-dot"></span>
                     <span id="hero-badge-text">free, no account needed</span>
                 </div>
-                <h1>Run the table,<br>not the <span class="gold-text">paperwork.</span></h1>
+                <h1>Build the world. <br>Write the rules. <br>Run the table.</h1>
                 <p class="hero-subtitle">
-                    Dungeon Master Tool is a free, offline-first app for building worlds, running combats and sessions,
-                    and playing together across five platforms. Everything runs on your device — online is an option,
-                    not a gate.
+                    Map out your setting, start from the SRD or design your own game, and run sessions with a battle
+                    map and a screen for your players. One free app that works offline.
                 </p>
                 <div class="hero-actions">
-                    <a href="#download" class="btn btn-primary">
-                        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download free
+                    <a href="#download" class="btn btn-primary" id="hero-cta">
+                        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> <span>Download free</span>
                     </a>
-                    <a href="#features" class="btn btn-secondary">
-                        <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg> What's inside
-                    </a>
+                    <a href="#gains" class="btn btn-secondary">See what you get</a>
                 </div>
-                <div class="hero-platforms">
-                    <span class="platform-label">Runs on</span>
-                    <ul class="platform-icons">
-                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg> Android</li>
-                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg> iOS</li>
-                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg> Windows</li>
-                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> Linux</li>
-                        <li class="platform-tag"><svg class="icon" aria-hidden="true"><use href="#i-laptop"></use></svg> macOS</li>
-                    </ul>
-                </div>
+                <ul class="hero-chips" aria-label="At a glance">
+                    <li>Free</li>
+                    <li>Works offline</li>
+                    <li>No account needed</li>
+                    <li>Code on GitHub</li>
+                    <li>5 platforms</li>
+                </ul>
             </div>
             <div class="hero-visual">
+                <div class="hero-fan" aria-hidden="true">
+                    <figure class="art-card"><figcaption>Deep Magic</figcaption><img src="media/art/pack-deepm.webp" alt="" width="440" height="440"></figure>
+                    <figure class="art-card"><figcaption>SRD 5.2.1</figcaption><img src="media/art/pack-srd.webp" alt="" width="440" height="440"></figure>
+                    <figure class="art-card"><figcaption>Vault of Magic</figcaption><img src="media/art/pack-vom.webp" alt="" width="440" height="440"></figure>
+                </div>
                 <div class="window-frame">
                     <div class="window-header" aria-hidden="true">
                         <span class="dot red"></span>
@@ -171,130 +175,61 @@
                         sizes="(max-width: 968px) 92vw, 540px" width="1920" height="1006" fetchpriority="high"
                         alt="Dungeon Master Tool session: battle map, combat tracker and 3D dice">
                 </div>
-                <div class="field-note">
-                    <p class="field-note-title">Session 14 · The Drowned Keep</p>
-                    <p class="field-note-text">a three ring binder, one lined paper and the tool</p>
-                    <span class="field-note-tag">offline ✓</span>
-                </div>
             </div>
         </div>
     </header>
 
     <main id="main">
-        <!-- Support Bar -->
-        <section class="support-bar" aria-label="Support development">
-            <div class="container support-content">
-                <span class="support-label"><svg class="icon" aria-hidden="true"><use href="#i-coffee"></use></svg>
-                    Support development</span>
-                <div class="support-links">
-                    <a href="https://www.patreon.com/elymsyr" target="_blank" rel="noopener"
-                        class="support-btn patreon">
-                        <svg class="icon" aria-hidden="true"><use href="#i-coffee"></use></svg> Patreon
-                    </a>
-                    <a href="https://thanks.dev/u/gh/elymsyr" target="_blank" rel="noopener" class="support-btn">
-                        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> thanks.dev
-                    </a>
-                    <a href="https://groupfinder.eu/library/dungeon-master-tool" target="_blank" rel="noopener"
-                        class="support-btn gf">
-                        <img src="media/gf-bar-rw.png" alt="GroupFinder Library" width="117" height="32">
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Stats Bar -->
-        <section class="stats-bar" aria-label="At a glance">
+        <!-- What you get: tabs advance on their own until the visitor takes over -->
+        <section id="gains" class="gains-section">
             <div class="container">
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <span class="stat-num">5</span>
-                        <span class="stat-label">Platforms</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num">4</span>
-                        <span class="stat-label">Languages</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num"><img src="media/gp-small.webp" alt="Free" class="stat-gp" width="55"
-                                height="40">0</span>
-                        <span class="stat-label">Forever — no tiers</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-num">100%</span>
-                        <span class="stat-label">Works offline</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Features -->
-        <section id="features" class="features">
-            <div class="container">
-
                 <div class="section-header reveal">
-                    <p class="section-kicker"><span class="kicker-num">01</span> The tools</p>
-                    <h2>Everything the table needs</h2>
-                    <p class="section-lead">Worldbuilding, dungeon mastering and player tools in one free app — fully
-                        offline, no account to start.</p>
+                    <h2>What it takes off your plate</h2>
+                    <p class="section-lead">From the first page of prep to the last initiative roll, the app keeps
+                        track so you can keep the game moving.</p>
                 </div>
 
-                <div class="feature-group reveal">
-                    <div class="group-title"><span class="group-label">New in v20</span></div>
-                    <div class="ledger-grid">
-                        <article class="ledger-card spotlight">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-puzzle"></use></svg></div>
-                            <div class="spotlight-tags">
-                                <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> Your own game system</span>
-                                <span class="tag tag-beta">Beta</span>
-                            </div>
-                            <h3>Your Own Rules</h3>
-                            <p>Not playing 5e? Build your own game system in Templates and run a world on it: your
-                                categories and fields, tables and level tables, and a character sheet with grants, rests
-                                and a step-by-step creation guide. Start from the ready-made SRD 5.2.1 free template, or
-                                from an empty one.</p>
-                            <p class="spotlight-note">Free templates stay on your device for now — no multiplayer or
-                                marketplace yet.</p>
-                        </article>
+                <div class="gains">
+                    <div class="gains-tabs" role="tablist" aria-label="What you get">
+                        <button class="gain-tab" type="button" role="tab" id="gtab-1" aria-controls="gain-1" aria-selected="true">
+                            <svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg>
+                            <span>Your whole world, linked</span><span class="gain-bar" aria-hidden="true"><i></i></span>
+                        </button>
+                        <button class="gain-tab" type="button" role="tab" id="gtab-2" aria-controls="gain-2" aria-selected="false" tabindex="-1">
+                            <svg class="icon" aria-hidden="true"><use href="#i-swords"></use></svg>
+                            <span>Run combat, skip the bookkeeping</span><span class="gain-bar" aria-hidden="true"><i></i></span>
+                        </button>
+                        <button class="gain-tab" type="button" role="tab" id="gtab-3" aria-controls="gain-3" aria-selected="false" tabindex="-1">
+                            <svg class="icon" aria-hidden="true"><use href="#i-scroll-text"></use></svg>
+                            <span>Characters that build themselves</span><span class="gain-bar" aria-hidden="true"><i></i></span>
+                        </button>
+                        <button class="gain-tab" type="button" role="tab" id="gtab-4" aria-controls="gain-4" aria-selected="false" tabindex="-1">
+                            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+                            <span>Play together, anywhere</span><span class="gain-bar" aria-hidden="true"><i></i></span>
+                        </button>
                     </div>
-                </div>
 
-                <div class="feature-group reveal">
-                    <div class="group-title"><span class="group-label">Worldbuilding</span></div>
-                    <div class="ledger-grid">
-                        <article class="ledger-card featured">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-hourglass"></use></svg></div>
-                            <h3>World Map &amp; Era Timeline</h3>
-                            <p>Split your world's history into eras on a timeline bar and move between them. Each era
-                                keeps its own map, pins, nested location maps and day-by-day timeline pins linked to
-                                cards and sessions: the same city before the war and after it. Grid, scale, drawing and
-                                fog of war included.</p>
-                        </article>
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-library"></use></svg></div>
-                            <h3>Codex</h3>
-                            <p>Cards for NPCs, monsters, spells, items and locations, where every reference is a link.
-                                Pin cards, preview with a long press, search by name, tag or text.</p>
-                        </article>
-                        <article class="ledger-card featured">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg></div>
-                            <h3>Templates &amp; Packages</h3>
-                            <p>Every world is built on a template (D&amp;D 5e is built in, or build your own) and pulls
-                                content from packages: bundles of cards you install into any world, link to other
-                                packages or share on the marketplace.</p>
-                        </article>
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg></div>
-                            <h3>Mind Map</h3>
-                            <p>An infinite canvas for the ideas you haven't organised yet: factions, pantheons, plot
-                                hooks. Linked nodes, workspaces, freehand drawing, undo/redo.</p>
-                        </article>
+                    <div class="gain-panel" role="tabpanel" id="gain-1" aria-labelledby="gtab-1">
+                        <div class="gain-media">
+                            <button class="gallery-item" type="button" data-full="media/map.webp" aria-label="Enlarge screenshot: World map">
+                                <img src="media/map-960.webp" srcset="media/map-960.webp 960w, media/map.webp 1920w"
+                                    sizes="(max-width: 968px) 92vw, 680px" width="1920" height="1006"
+                                    alt="A world map with pins and a location card" loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                        <div class="gain-copy">
+                            <h3>Your whole world, linked</h3>
+                            <p class="gain-line">Every NPC, place, monster and spell is a card, and every mention is a link.</p>
+                            <ul>
+                                <li>World map with pins, nested maps and an era timeline</li>
+                                <li>Search the codex by name, tag or text</li>
+                                <li>A mind map for ideas you haven't sorted yet</li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
 
-                <div class="feature-group reveal">
-                    <div class="group-title"><span class="group-label">Dungeon Mastering</span></div>
-                    <div class="ledger-grid bento">
-                        <article class="ledger-card media-card">
+                    <div class="gain-panel" role="tabpanel" id="gain-2" aria-labelledby="gtab-2">
+                        <div class="gain-media">
                             <div class="media-frame" data-video-group>
                                 <video data-src="media/video/dice.mp4" data-poster="media/video/dice.webp" muted
                                     playsinline loop preload="none" width="1280" height="720" aria-hidden="true"></video>
@@ -306,81 +241,59 @@
                                 </button>
                                 <button class="sc-play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Roll the dice</button>
                             </div>
-                            <div class="media-copy">
-                                <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-dices"></use></svg></div>
-                                <h3>3D Dice</h3>
-                                <p>Dice roll across the screen in named styles. Skills and saving throws roll straight
-                                    from the character sheet, and every roll lands in the session log.</p>
+                        </div>
+                        <div class="gain-copy">
+                            <h3>Run combat, skip the bookkeeping</h3>
+                            <p class="gain-line">The battle map is the session screen, with the combat tracker on top.</p>
+                            <ul>
+                                <li>Initiative, HP and conditions right on the map</li>
+                                <li>Fog of war, AoE templates and a DM-only layer</li>
+                                <li>3D dice and a soundpad for ambience</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="gain-panel" role="tabpanel" id="gain-3" aria-labelledby="gtab-3">
+                        <div class="gain-media">
+                            <button class="gallery-item" type="button" data-full="media/character.webp" aria-label="Enlarge screenshot: Character sheet">
+                                <img src="media/character-960.webp" srcset="media/character-960.webp 960w, media/character.webp 1920w"
+                                    sizes="(max-width: 968px) 92vw, 680px" width="1920" height="1006"
+                                    alt="A character sheet with its resolved bonuses and where each one came from" loading="lazy" decoding="async">
+                            </button>
+                        </div>
+                        <div class="gain-copy">
+                            <h3>Characters that build themselves</h3>
+                            <p class="gain-line">Pick species, class and background; the sheet does the math.</p>
+                            <ul>
+                                <li>Full 5e rules on one sheet, every bonus shows its source</li>
+                                <li>Level-up handles HP, proficiency and pending choices</li>
+                                <li>Uses the SRD and any pack you install</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="gain-panel" role="tabpanel" id="gain-4" aria-labelledby="gtab-4">
+                        <div class="gain-media gain-media-phone">
+                            <div class="phone-frame" data-video-group>
+                                <video data-src="media/video/phone.mp4" data-poster="media/video/phone.webp" muted
+                                    playsinline loop preload="none" width="430" height="932" aria-hidden="true"></video>
+                                <p class="sr-only">Video: the same session on a player's phone.</p>
+                                <button class="sc-toggle" type="button" aria-label="Pause video">
+                                    <svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+                                    <svg class="icon i-play" aria-hidden="true"><use href="#i-play"></use></svg>
+                                </button>
+                                <button class="sc-play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Play</button>
                             </div>
-                        </article>
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-swords"></use></svg></div>
-                            <h3>Battle Map &amp; Combat</h3>
-                            <p>The session screen is the map. Initiative, HP, conditions and turn order sit on top of
-                                layers, fog, AoE templates, 5e diagonals, sized tokens and a DM-only layer.</p>
-                        </article>
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-music"></use></svg></div>
-                            <h3>Soundpad &amp; PDFs</h3>
-                            <p>Layered ambience with gapless loops, fades and ready-made soundpacks. PDFs live inside
-                                the world, open in tabs and can be shared with players.</p>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="feature-group reveal">
-                    <div class="group-title"><span class="group-label">Players</span></div>
-                    <div class="ledger-grid">
-                        <article class="ledger-card featured">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-scroll-text"></use></svg></div>
-                            <h3>Full 5e Rules</h3>
-                            <p>Species, class, subclass, background and feats fold into one sheet: senses, resistances,
-                                proficiencies, traits and always-prepared spells, each showing where it came from.
-                                Multiclass prerequisites and spell slots, class resources like Rage and sorcery points,
-                                weapon mastery, short and long rests.</p>
-                        </article>
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-user-plus"></use></svg></div>
-                            <h3>Character Builder</h3>
-                            <p>Species, class, subclass, background, ability scores, skills, starting gear and feats
-                                from the SRD and any installed pack.</p>
-                        </article>
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-trending-up"></use></svg></div>
-                            <h3>Level-Up</h3>
-                            <p>Automatic HP, proficiency and hit dice; ASIs, feats, subclass and spell picks wait as
-                                pending choices.</p>
-                        </article>
-                        <article class="ledger-card wide">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"></use></svg></div>
-                            <h3>Online Play</h3>
-                            <p>Join with an invite code, claim a character, move your own token on your turn and send
-                                rolls to the DM's log. Shared cards update when the DM edits them.</p>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="feature-group reveal">
-                    <div class="group-title"><span class="group-label">Content</span></div>
-                    <div class="ledger-grid">
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg></div>
-                            <h3>SRD 5.2.1</h3>
-                            <p>Built in and offline, with card art for 1,247 SRD cards. The SRD text can also be shown
-                                in Turkish.</p>
-                        </article>
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg></div>
-                            <h3>19 One-Tap Packs</h3>
-                            <p>Tome of Beasts 1–3, Creature Codex, Black Flag SRD, Deep Magic, Tal'Dorei and more, one
-                                tap away and no account needed.</p>
-                        </article>
-                        <article class="ledger-card">
-                            <div class="ledger-icon"><svg class="icon" aria-hidden="true"><use href="#i-castle"></use></svg></div>
-                            <h3>Ready-Made Worlds</h3>
-                            <p><em>99 Devils of Uzrah's Palace</em>, <em>Army of the Damned</em>, <em>The Cold
-                                    Bounty</em> and our own Turkish campaign <em>Aegis Act 1</em>.</p>
-                        </article>
+                        </div>
+                        <div class="gain-copy">
+                            <h3>Play together, anywhere</h3>
+                            <p class="gain-line">Players join with an invite code and play from their own devices.</p>
+                            <ul>
+                                <li>Claim a character and move your own token on your turn</li>
+                                <li>Every roll lands in the DM's log</li>
+                                <li>Or carry a whole world in one <code>.dmtz</code> file, no account</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -408,6 +321,10 @@
                         </div>
                         <div class="sc-beam" aria-hidden="true"></div>
                         <div class="sc-dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="sc-device sc-monitor" aria-hidden="true">
+                            <div class="sc-screen"></div>
+                            <div class="sc-monitor-stand"></div>
+                        </div>
                         <div class="sc-device sc-laptop" aria-hidden="true">
                             <div class="sc-screen">
                                 <video data-role="master" data-src="media/video/table-dm.mp4"
@@ -415,6 +332,12 @@
                                     width="1280" height="720"></video>
                             </div>
                             <div class="sc-laptop-base"></div>
+                        </div>
+                        <!-- the player window: opens on the laptop, then is dragged onto the monitor (site.js sets --t) -->
+                        <div class="sc-window" aria-hidden="true">
+                            <video data-role="follow" data-src="media/video/table-proj.mp4"
+                                data-poster="media/video/table-proj.webp" muted playsinline loop preload="none"
+                                width="404" height="540"></video>
                         </div>
                         <div class="sc-device sc-projector" aria-hidden="true"><i></i></div>
                         <div class="sc-lens" aria-hidden="true"></div>
@@ -472,8 +395,8 @@
                         </button>
                         <button class="sc-play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Play the demo</button>
                     </div>
-                    <p class="sr-only">A recording from the app: the DM's laptop and the players' screen, projected on
-                        the wall, change together. The chapters below jump to each part.</p>
+                    <p class="sr-only">A recording from the app: the DM opens a player window, drags it onto a second
+                        monitor, and the laptop, the monitor and the picture projected on the wall change together. The chapters below jump to each part.</p>
                     <figcaption class="chapters">
                         <p class="chapter-now"><strong class="chapter-title">A screen for your players</strong>
                             <span class="chapter-line">Open a player window on a second monitor or TV.</span></p>
@@ -511,164 +434,129 @@
             </div>
         </section>
 
-        <!-- Moving content between devices -->
-        <section id="sync" class="sync-band">
-            <div class="container">
-                <div class="sync-panel reveal">
-                    <div class="sync-copy">
-                        <p class="section-kicker"><span class="kicker-num">★</span> Your devices, your choice</p>
-                        <h2>Your world moves with you.<br>Your table stays yours.</h2>
-                        <p class="section-lead">
-                            Export a world, package or character to a single <code>.dmtz</code> file and import it on
-                            any device, with no account and no network. Or put it online and it stays the same
-                            everywhere you sign in.
-                        </p>
-                    </div>
-                    <div class="sync-notes">
-                        <div class="sync-note">
-                            <span class="sync-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-file-archive"></use></svg></span>
-                            <div>
-                                <h3>One file, the whole campaign</h3>
-                                <p>A world with its maps, cards and media goes into one <code>.dmtz</code> file and
-                                    merges on import.</p>
-                            </div>
-                        </div>
-                        <div class="sync-note">
-                            <span class="sync-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-off"></use></svg></span>
-                            <div>
-                                <h3>No account, no network</h3>
-                                <p>Move it by USB, cloud drive or chat. Nothing passes through our servers.</p>
-                            </div>
-                        </div>
-                        <div class="sync-note">
-                            <span class="sync-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></span>
-                            <div>
-                                <h3>Or put it online</h3>
-                                <p>An online world, package or character stays in step on every device you sign in on.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pillars -->
-        <section class="pillars" aria-labelledby="pillars-title">
+        <!-- Content: what ships with the app, and what people share -->
+        <section id="content" class="content-section">
             <div class="container">
                 <div class="section-header reveal">
-                    <p class="section-kicker"><span class="kicker-num">02</span> The quiet stuff</p>
-                    <h2 id="pillars-title">The details that matter in year two</h2>
-                    <p class="section-lead">No flashy features — just the decisions that decide whether you keep using
-                        a tool.</p>
+                    <h2>A full library on day one. And whatever the community makes.</h2>
+                    <p class="section-lead">The SRD 5.2.1 and 19 open-licensed packs install with one tap, no account.
+                        What you build can go on the marketplace for every other table.</p>
                 </div>
-                <div class="pillars-grid reveal">
-                    <div class="pillar-item">
-                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"></use></svg></span>
-                        <div>
-                            <h3>Offline-first</h3>
-                            <p>Run the whole app without an account. Online is an option, not a gate.</p>
-                        </div>
-                    </div>
-                    <div class="pillar-item">
-                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-share-2"></use></svg></span>
-                        <div>
-                            <h3>Share a world</h3>
-                            <p>Publish a world and players join with a revocable invite code.</p>
-                        </div>
-                    </div>
-                    <div class="pillar-item">
-                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-store"></use></svg></span>
-                        <div>
-                            <h3>Marketplace &amp; social</h3>
-                            <p>Publish worlds, packs and characters as versioned snapshots; profiles, feeds and group
-                                chat.</p>
-                        </div>
-                    </div>
-                    <div class="pillar-item">
-                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor-smartphone"></use></svg></span>
-                        <div>
-                            <h3>Cross-play</h3>
-                            <p>One world, five platforms at the same table — Android, iOS, Windows, Linux, macOS.</p>
-                        </div>
-                    </div>
-                    <div class="pillar-item">
-                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-languages"></use></svg></span>
-                        <div>
-                            <h3>4 languages</h3>
-                            <p>Interface and help in EN, TR, DE and FR; SRD text also in Turkish.</p>
-                        </div>
-                    </div>
-                    <div class="pillar-item">
-                        <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg></span>
-                        <div>
-                            <h3>Free, always</h3>
-                            <p>No premium tier, no subscriptions. The SRD 5.2.1 is built in; CC-licensed packs are one
-                                tap away.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Gallery -->
-        <section id="showcase" class="showcase">
-            <div class="container">
-                <div class="section-header reveal">
-                    <p class="section-kicker"><span class="kicker-num">03</span> Screenshots</p>
-                    <h2>Straight from the app</h2>
-                    <p class="section-lead">No mockups — real screens from the running build.</p>
+                <div class="content-bento reveal">
+                    <article class="content-card srd-card">
+                        <div class="srd-collage" aria-hidden="true">
+                            <img src="media/art/pack-srd.webp" alt="" width="440" height="440" loading="lazy" decoding="async">
+                            <img src="media/art/srd-balor.webp" alt="" width="440" height="440" loading="lazy" decoding="async">
+                            <img src="media/art/srd-kraken.webp" alt="" width="440" height="440" loading="lazy" decoding="async">
+                            <img src="media/art/srd-sphinx.webp" alt="" width="440" height="440" loading="lazy" decoding="async">
+                            <img src="media/art/srd-giant.webp" alt="" width="440" height="440" loading="lazy" decoding="async">
+                        </div>
+                        <div class="content-card-copy">
+                            <h3>SRD 5.2.1</h3>
+                            <p>Built in and offline, with art on 1,247 cards. The rules text can also be shown in
+                                Turkish.</p>
+                        </div>
+                    </article>
+
+                    <article class="content-card worlds-card">
+                        <img src="media/art/world-aegis.webp" alt="" width="960" height="720" loading="lazy" decoding="async">
+                        <div class="content-card-copy">
+                            <h3>Ready-made worlds</h3>
+                            <ul>
+                                <li><em>Aegis: Act One</em>, our own campaign</li>
+                                <li><em>99 Devils of Uzrah's Palace</em></li>
+                                <li><em>Army of the Damned</em></li>
+                                <li><em>The Cold Bounty</em></li>
+                            </ul>
+                            <p>Start a campaign tonight: each one installs from the marketplace in one tap.</p>
+                        </div>
+                    </article>
                 </div>
-                <ul class="gallery-grid">
-                    <li class="wide">
-                        <button class="gallery-item" type="button" data-full="media/worlds.webp" aria-label="Enlarge screenshot: Worlds">
-                            <img src="media/worlds-960.webp" srcset="media/worlds-960.webp 960w, media/worlds.webp 1920w"
-                                sizes="(max-width: 968px) 92vw, 1060px" width="1920" height="1006" alt="The Worlds screen: campaign worlds with their cover art" loading="lazy" decoding="async">
-                            <span class="caption">Worlds</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="gallery-item" type="button" data-full="media/session.webp" aria-label="Enlarge screenshot: Session &amp; combat">
-                            <img src="media/session-960.webp" srcset="media/session-960.webp 960w, media/session.webp 1920w"
-                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="A session: battle map, combat tracker and 3D dice" loading="lazy" decoding="async">
-                            <span class="caption">Session &amp; combat</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="gallery-item" type="button" data-full="media/map.webp" aria-label="Enlarge screenshot: World map">
-                            <img src="media/map-960.webp" srcset="media/map-960.webp 960w, media/map.webp 1920w"
-                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="A world map with pins and a location card" loading="lazy" decoding="async">
-                            <span class="caption">World map</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="gallery-item" type="button" data-full="media/character.webp" aria-label="Enlarge screenshot: Character sheet">
-                            <img src="media/character-960.webp" srcset="media/character-960.webp 960w, media/character.webp 1920w"
-                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="A character sheet with its resolved grants" loading="lazy" decoding="async">
-                            <span class="caption">Character sheet</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="gallery-item" type="button" data-full="media/characters.webp" aria-label="Enlarge screenshot: Characters">
-                            <img src="media/characters-960.webp" srcset="media/characters-960.webp 960w, media/characters.webp 1920w"
-                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="The Characters list" loading="lazy" decoding="async">
-                            <span class="caption">Characters</span>
-                        </button>
-                    </li>
-                    <li>
-                        <button class="gallery-item" type="button" data-full="media/packages.webp" aria-label="Enlarge screenshot: Packages">
-                            <img src="media/packages-960.webp" srcset="media/packages-960.webp 960w, media/packages.webp 1920w"
-                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="Installed packages and their cards" loading="lazy" decoding="async">
-                            <span class="caption">Packages</span>
-                        </button>
-                    </li>
-                    <li>
+
+                <div class="packs reveal">
+                    <div class="packs-head">
+                        <h3>19 packs, each with its own look</h3>
+                        <p>Monsters, spells, items and subclasses from Kobold Press, EN Publishing, Green Ronin, Open5e
+                            and SoMany Robots. Install any of them in one tap, no account.</p>
+                    </div>
+                    <ul class="pack-wall">
+                        <li class="pack-tile"><img src="media/art/pack-tob.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Tome of Beasts</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-deepm.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Deep Magic for 5th Edition</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-vom.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Vault of Magic</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-tob2.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Tome of Beasts 2</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-spells-that-dont-suck.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Spells That Don't Suck</span><span class="pack-publisher">SoMany Robots</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-ccdx.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Creature Codex</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-wz.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Warlock Zine</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-bfrd.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Black Flag SRD</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-a5e-ag.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Adventurer's Guide</span><span class="pack-publisher">EN Publishing</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-tob3.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Tome of Beasts 3</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-toh.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Tome of Heroes</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-a5e-mm.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Monstrous Menagerie</span><span class="pack-publisher">EN Publishing</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-kp.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Kobold Press Compilation</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-tdcs.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Tal'dorei Campaign Setting</span><span class="pack-publisher">Green Ronin</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-deepmx.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Deep Magic Extended</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-tob-2023.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Tome of Beasts 1 (2023 Edition)</span><span class="pack-publisher">Kobold Press</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-open5e.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Open5e Originals</span><span class="pack-publisher">Open5e</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-a5e-ddg.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Dungeon Delver’s Guide</span><span class="pack-publisher">EN Publishing</span></li>
+                        <li class="pack-tile"><img src="media/art/pack-a5e-gpg.webp" alt="" width="440" height="440" loading="lazy" decoding="async"><span class="pack-title">Gate Pass Gazette</span><span class="pack-publisher">EN Publishing</span></li>
+                    </ul>
+                    <p class="packs-note">The text in every pack, the SRD included, is its publisher's original work under the
+                        Open Game License 1.0a or CC BY 4.0. We didn't write it, and it isn't AI-generated. The card art
+                        is AI-generated, made for Dungeon Master Tool.</p>
+                </div>
+
+                <article class="community reveal">
+                    <div class="community-media">
                         <button class="gallery-item" type="button" data-full="media/marketplace.webp" aria-label="Enlarge screenshot: Marketplace">
                             <img src="media/marketplace-960.webp" srcset="media/marketplace-960.webp 960w, media/marketplace.webp 1920w"
-                                sizes="(max-width: 968px) 92vw, 522px" width="1920" height="1006" alt="The marketplace with published content" loading="lazy" decoding="async">
-                            <span class="caption">Marketplace</span>
+                                sizes="(max-width: 968px) 92vw, 620px" width="1920" height="1006"
+                                alt="The marketplace with worlds, packages and characters other people published" loading="lazy" decoding="async">
                         </button>
-                    </li>
+                    </div>
+                    <div class="community-copy">
+                        <h3>Made something? Share it.</h3>
+                        <p class="gain-line">Publish your worlds, packages and characters on the marketplace, and install
+                            what other DMs made.</p>
+                        <ul>
+                            <li>Versioned releases with content previews</li>
+                            <li>Profiles, follows and an activity feed</li>
+                            <li>Post a game and take applications from players</li>
+                        </ul>
+                        <p class="community-note">Publishing and installing community content need a free account.
+                            Browsing doesn't.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Systems: for people who build their own game (Beta) -->
+        <section id="systems" class="systems">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Not playing 5e? Bring your own system. <span class="tag tag-beta">Beta</span></h2>
+                    <p class="section-lead">Make a template with the categories, fields and tables your game needs, then
+                        build worlds and run sessions on it like any other.</p>
+                </div>
+                <ul class="systems-points reveal">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-puzzle"></use></svg> Your own categories, fields and tables</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-scroll-text"></use></svg> A character sheet with grants, rests and a creation guide</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg> Start from the SRD template or an empty one</li>
+                </ul>
+                <p class="systems-note">Your rules stay as you wrote them, for the table to read. The template format may
+                    still change in the beta, so keep a <code>.dmtz</code> backup.</p>
+            </div>
+        </section>
+
+        <!-- Why: the quiet decisions, in one line -->
+        <section class="why-band" aria-label="Why Dungeon Master Tool">
+            <div class="container">
+                <ul class="why">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg> Free, no tiers</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-shield-off"></use></svg> No account to start</li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-monitor-smartphone"></use></svg> Your data stays on your device</li>
+                    <li><a href="https://github.com/elymsyr/dungeon-master-tool" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> Code on GitHub</a></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-languages"></use></svg> EN, TR, DE and FR</li>
                 </ul>
             </div>
         </section>
@@ -677,9 +565,8 @@
         <section id="download" class="download">
             <div class="container">
                 <div class="section-header reveal">
-                    <p class="section-kicker"><span class="kicker-num">04</span> Get started</p>
-                    <h2>Download the build</h2>
-                    <p class="section-lead">Free and open source. Pick your platform.</p>
+                    <h2>Download it, free</h2>
+                    <p class="section-lead">Free on five platforms. Pick yours.</p>
                 </div>
 
                 <div class="download-card reveal">
@@ -762,6 +649,17 @@
                                     </a>
                                     <p class="tab-desc">App Store distribution is not available yet.</p>
                                 </div>
+                                <form class="newsletter notify" novalidate>
+                                    <label for="notify-ios-email">Tell me when it's on the App Store</label>
+                                    <div class="newsletter-row">
+                                        <input id="notify-ios-email" type="email" name="email" required maxlength="254"
+                                            placeholder="you@example.com" autocomplete="email">
+                                        <button class="btn btn-secondary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg> Notify me</button>
+                                    </div>
+                                    <p class="newsletter-hint">Release news by email. Unsubscribe anytime.
+                                        <a href="privacy/">Privacy</a></p>
+                                    <p class="newsletter-msg" role="status" aria-live="polite"></p>
+                                </form>
                             </div>
 
                             <!-- WINDOWS -->
@@ -846,6 +744,17 @@ cd bundle
                                     </a>
                                     <p class="tab-desc">For Apple Silicon &amp; Intel Macs.</p>
                                 </div>
+                                <form class="newsletter notify" novalidate>
+                                    <label for="notify-mac-email">Tell me when it's on the App Store</label>
+                                    <div class="newsletter-row">
+                                        <input id="notify-mac-email" type="email" name="email" required maxlength="254"
+                                            placeholder="you@example.com" autocomplete="email">
+                                        <button class="btn btn-secondary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg> Notify me</button>
+                                    </div>
+                                    <p class="newsletter-hint">Release news by email. Unsubscribe anytime.
+                                        <a href="privacy/">Privacy</a></p>
+                                    <p class="newsletter-msg" role="status" aria-live="polite"></p>
+                                </form>
                             </div>
 
                         </div>
@@ -854,11 +763,52 @@ cd bundle
             </div>
         </section>
 
+        <!-- Support: four ways to help -->
+        <section id="support" class="support">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Help it grow</h2>
+                    <p class="section-lead">It stays free. If it saves you prep time, here is how you can help.</p>
+                </div>
+                <ul class="support-grid reveal">
+                    <li>
+                        <a class="support-card" href="https://github.com/elymsyr/dungeon-master-tool" target="_blank" rel="noopener">
+                            <span class="support-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></span>
+                            <h3>Star it on GitHub <span class="stars"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg><span data-stars></span></span></h3>
+                            <p>Stars help other DMs find it. Link your GitHub account in the app and you get the
+                                Stargazer badge.</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="support-card support-goal" href="https://www.patreon.com/elymsyr" target="_blank" rel="noopener">
+                            <span class="support-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+                            <h3>Help put it on the App Store</h3>
+                            <p>Patreon pledges go first to the $99 a year Apple developer account, so it can be
+                                installed from the App Store on iPhone, iPad and Mac.</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="support-card" href="https://thanks.dev/u/gh/elymsyr" target="_blank" rel="noopener">
+                            <span class="support-icon"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></span>
+                            <h3>thanks.dev</h3>
+                            <p>Back it along with the other projects you depend on.</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="support-card" href="https://groupfinder.eu/library/dungeon-master-tool" target="_blank" rel="noopener">
+                            <img class="support-gf" src="media/gf-bar-rw.png" alt="GroupFinder Library" width="117" height="32">
+                            <h3>GroupFinder</h3>
+                            <p>Dungeon Master Tool's page in the GroupFinder library.</p>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
         <!-- Feedback -->
         <section id="feedback" class="feedback">
             <div class="container">
                 <div class="section-header reveal">
-                    <p class="section-kicker"><span class="kicker-num">05</span> Get in touch</p>
                     <h2>Found a bug? Have an idea?</h2>
                     <p class="section-lead">I read every piece of feedback — bug report or feature request, reach out.
                     </p>
@@ -887,13 +837,25 @@ cd bundle
                         <p>support@dungeon-master-tool.com</p>
                     </a>
                 </div>
+            </div>
+        </section>
+
+        <!-- Subscribe: the store news, at the end of the page -->
+        <section id="subscribe" class="subscribe">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Get the newsletter</h2>
+                    <p class="section-lead">News about Dungeon Master Tool by email: new versions, what's coming next, and
+                        the day it reaches Google Play and the App Store.</p>
+                </div>
                 <form id="newsletter" class="newsletter reveal" novalidate>
-                    <label for="newsletter-email">Get release news by email</label>
+                    <label for="newsletter-email">Your email</label>
                     <div class="newsletter-row">
                         <input id="newsletter-email" type="email" name="email" required maxlength="254"
                             placeholder="you@example.com" autocomplete="email">
                         <button class="btn btn-primary" type="submit">Subscribe</button>
                     </div>
+                    <p class="newsletter-hint">Unsubscribe anytime. <a href="privacy/">Privacy</a></p>
                     <p class="newsletter-msg" role="status" aria-live="polite"></p>
                 </form>
             </div>
